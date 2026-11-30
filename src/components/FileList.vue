@@ -9,12 +9,24 @@
 
   const store = useConverterStore()
   const player = usePlayerStore()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   let draggedIndex: number | null = null
 
-  function onDragStart(_e: DragEvent, index: number) {
+  function onDragStart(e: DragEvent, index: number) {
     draggedIndex = index
+    // Firefox startet das Ziehen nur mit gesetzten Daten (B6)
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move'
+      e.dataTransfer.setData('text/plain', String(index))
+    }
+  }
+
+  /** Track abgelegt: Ziehen abschließen. Abgelegte Dateien übernimmt die App-Fläche (B3). */
+  function onRowDrop(e: DragEvent) {
+    if (draggedIndex === null) return
+    e.preventDefault()
+    draggedIndex = null
   }
 
   function onDragOver(e: DragEvent, index: number) {
@@ -79,7 +91,9 @@
 
   function trimRange(item: PlaylistItem) {
     const end = item.trimEnd ?? item.duration
-    return `${formatTrimTime(item.trimStart ?? 0)}–${typeof end === 'number' ? formatTrimTime(end) : '…'}`
+    const decimal = locale.value === 'de' ? ',' : '.'
+    const from = formatTrimTime(item.trimStart ?? 0, decimal)
+    return `${from}–${typeof end === 'number' ? formatTrimTime(end, decimal) : '…'}`
   }
 
   function isActive(item: PlaylistItem) {
@@ -170,6 +184,7 @@
           @dragstart="onDragStart($event, index)"
           @dragover="onDragOver($event, index)"
           @dragend="onDragEnd"
+          @drop="onRowDrop"
           @keydown="onRowKeydown($event, index)"
         >
           <!-- Track Nummer -->
@@ -232,6 +247,12 @@
                 class="ml-1 font-medium text-warning"
                 :title="t('fileList.duplicateHint')"
                 >· {{ t('fileList.duplicate') }}</span
+              >
+              <span
+                v-if="store.oversizedIds.has(item.id)"
+                class="ml-1 font-medium text-danger"
+                data-testid="too-large"
+                >· {{ t('fileList.tooLarge') }}</span
               >
             </p>
           </div>

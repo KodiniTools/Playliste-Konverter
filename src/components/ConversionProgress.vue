@@ -19,9 +19,8 @@
     <div class="mb-2 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-3">
         <span class="text-xs font-semibold tabular-nums text-ink">
-          {{
-            store.status === 'uploading' ? store.uploadProgress : Math.round(store.totalProgress)
-          }}%
+          <!-- Durchgehend Gesamtfortschritt: Upload 0–30 %, Konvertierung 30–100 % (B7) -->
+          {{ Math.round(store.totalProgress) }}%
         </span>
         <!-- Geschwindigkeit während Upload -->
         <span
@@ -44,13 +43,11 @@
       role="progressbar"
       aria-valuemin="0"
       aria-valuemax="100"
-      :aria-valuenow="
-        store.status === 'uploading' ? store.uploadProgress : Math.round(store.totalProgress)
-      "
+      :aria-valuenow="Math.round(store.totalProgress)"
     >
       <div
         :style="{
-          width: (store.status === 'uploading' ? store.uploadProgress : store.totalProgress) + '%',
+          width: store.totalProgress + '%',
         }"
         :class="[
           'h-full rounded-full bg-accent transition-[width] duration-slow',

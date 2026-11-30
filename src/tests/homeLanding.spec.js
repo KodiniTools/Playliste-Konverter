@@ -128,7 +128,7 @@ describe('Startseite: Aufbau', () => {
     const nav = html.slice(start, html.indexOf('</nav>', start))
     expect(nav).toContain('<a href="./" class="hero-nav-brand">')
     expect(nav).toContain(
-      '<span class="hero-nav-brand-text" data-i18n="nav.logo">Wiedergabeliste Konverter</span>',
+      '<span class="hero-nav-brand-text" data-i18n="nav.logo">Wiedergabelisten-Konverter</span>',
     )
     // Kein Bild-Logo: das bringt die zentrale Navigation (nav.html) schon mit.
     expect(nav).not.toContain('<img')
@@ -136,7 +136,7 @@ describe('Startseite: Aufbau', () => {
       expect(nav).toContain(`href="${href}" class="hero-nav-link"`)
     }
     expect(nav.match(/aria-current="page"/g)).toHaveLength(1)
-    expect(html).toContain("'nav.logo': 'Wiedergabeliste Konverter'")
+    expect(html).toContain("'nav.logo': 'Wiedergabelisten-Konverter'")
     expect(html).toContain("'nav.logo': 'Playlist Converter'")
     expect(html).toContain("'nav.converter': 'Konverter'")
     expect(html).toContain("'nav.converter': 'Converter'")
@@ -145,9 +145,9 @@ describe('Startseite: Aufbau', () => {
   it('genau eine h1 mit dem Namen des Werkzeugs, zweifarbig', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(html).toContain(
-      '<h1 class="hero-title"><span class="hero-title-gold" data-i18n="hero.title.gold">Wiedergabeliste</span> <span class="hero-title-blue" data-i18n="hero.title.blue">Konverter</span></h1>',
+      '<h1 class="hero-title"><span class="hero-title-gold" data-i18n="hero.title.gold">Wiedergabelisten-</span><span class="hero-title-blue" data-i18n="hero.title.blue">Konverter</span></h1>',
     )
-    expect(html).toContain("'hero.title.gold': 'Playlist'")
+    expect(html).toContain("'hero.title.gold': 'Playlist '")
     expect(html).toContain("'hero.title.blue': 'Converter'")
   })
 

@@ -36,6 +36,23 @@ test('Stream-Copy nur bei identisch kodierten Eingaben im Ausgabe-Codec', () => 
   assert.equal(canStreamCopy([{ codec: 'mp3', sampleRate: 0, channels: 0 }], 'mp3'), false)
 })
 
+test('B1: Stream-Copy nur, wenn keine Eingabe über der gewählten Bitrate liegt', () => {
+  const at = (kbps) => ({ ...mp3(), bitrate: kbps * 1000 })
+  // 320-kbps-Quelle bei 64 kbps gewählt → neu kodieren
+  assert.equal(canStreamCopy([at(320), at(320)], 'mp3', 64), false)
+  // eine Quelle zu hoch reicht
+  assert.equal(canStreamCopy([at(128), at(256)], 'mp3', 192), false)
+  // gleich oder darunter → kopieren (höher wählen bringt keine Qualität)
+  assert.equal(canStreamCopy([at(192), at(192)], 'mp3', 192), true)
+  assert.equal(canStreamCopy([at(128), at(128)], 'mp3', 320), true)
+  // kleine Header-Abweichung (VBR, Rundung) innerhalb 1 %
+  assert.equal(canStreamCopy([{ ...mp3(), bitrate: 193000 }], 'mp3', 192), true)
+  // Bitrate unbekannt → sicherheitshalber neu kodieren
+  assert.equal(canStreamCopy([{ ...mp3(), bitrate: 0 }], 'mp3', 192), false)
+  // ohne Grenze wie bisher
+  assert.equal(canStreamCopy([at(320)], 'mp3'), true)
+})
+
 test('Samplerate: Opus immer 48 kHz, sonst gemeinsame Rate oder 44,1 kHz', () => {
   assert.equal(pickSampleRate('webm', [44100, 44100]), 48000)
   assert.equal(pickSampleRate('mp3', [48000, 48000]), 48000)

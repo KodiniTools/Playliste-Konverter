@@ -37,21 +37,30 @@ function pickSampleRate(format, inputRates) {
   return allSame && KEEP_RATES.includes(first) ? first : DEFAULT_RATE
 }
 
+// Header-Bitraten weichen bei VBR/Rundung leicht ab: 1 % Toleranz
+const BITRATE_TOLERANCE = 1.01
+
 /**
  * Stream-Copy ist nur sicher, wenn alle Eingaben identisch kodiert sind.
- * @param {{ codec: string, sampleRate: number, channels: number }[]} probes
+ * Mit maxBitrateKbps (B1) wird nur kopiert, wenn keine Eingabe über der
+ * gewählten Bitrate liegt; unbekannte Bitrate → neu kodieren. So wird die
+ * Ausgabe nie größer als gewählt.
+ * @param {{ codec: string, sampleRate: number, channels: number, bitrate?: number }[]} probes
  * @param {string|undefined} expectedCodec  Codec des Ausgabeformats
+ * @param {number} [maxBitrateKbps]  gewählte Bitrate in kbps
  */
-function canStreamCopy(probes, expectedCodec) {
+function canStreamCopy(probes, expectedCodec, maxBitrateKbps) {
   if (!expectedCodec || probes.length === 0) return false
   const [first] = probes
+  const limit = maxBitrateKbps > 0 ? maxBitrateKbps * 1000 * BITRATE_TOLERANCE : null
   return probes.every(
     (p) =>
       p.codec === expectedCodec &&
       p.sampleRate > 0 &&
       p.sampleRate === first.sampleRate &&
       p.channels > 0 &&
-      p.channels === first.channels,
+      p.channels === first.channels &&
+      (limit === null || (p.bitrate > 0 && p.bitrate <= limit)),
   )
 }
 
@@ -244,8 +253,8 @@ function displayName(filePath) {
 }
 
 /**
- * Codec, Samplerate, Kanäle und Dauer der ersten Audiospur.
- * @returns {Promise<{ codec: string, sampleRate: number, channels: number, duration: number }>}
+ * Codec, Samplerate, Kanäle, Bitrate (bit/s, Spur oder Container) und Dauer der ersten Audiospur.
+ * @returns {Promise<{ codec: string, sampleRate: number, channels: number, bitrate: number, duration: number }>}
  */
 function probeAudio(ffprobe, filePath) {
   return new Promise((resolve) => {
@@ -257,7 +266,7 @@ function probeAudio(ffprobe, filePath) {
         '-select_streams',
         'a:0',
         '-show_entries',
-        'stream=codec_name,sample_rate,channels:format=duration',
+        'stream=codec_name,sample_rate,channels,bit_rate:format=duration,bit_rate',
         '-of',
         'json',
         filePath,
@@ -267,7 +276,7 @@ function probeAudio(ffprobe, filePath) {
     )
     let out = ''
     proc.stdout.on('data', (d) => (out += d.toString()))
-    const empty = { codec: '', sampleRate: 0, channels: 0, duration: 0 }
+    const empty = { codec: '', sampleRate: 0, channels: 0, bitrate: 0, duration: 0 }
     proc.on('error', () => resolve(empty))
     proc.on('close', () => {
       try {
@@ -278,6 +287,7 @@ function probeAudio(ffprobe, filePath) {
           codec: stream.codec_name || '',
           sampleRate: parseInt(stream.sample_rate, 10) || 0,
           channels: parseInt(stream.channels, 10) || 0,
+          bitrate: parseInt(stream.bit_rate, 10) || parseInt(data.format?.bit_rate, 10) || 0,
           duration: Number.isFinite(duration) ? duration : 0,
         })
       } catch {

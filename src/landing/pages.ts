@@ -12,7 +12,7 @@ export const PAGES: Record<PageKey, { url: string } & Record<Locale, LocaleMeta>
   index: {
     url: SITE_URL,
     de: {
-      title: 'MP3 zusammenfügen online – Playlist Konverter | KodiniTools',
+      title: 'MP3 zusammenfügen online – Wiedergabelisten-Konverter | KodiniTools',
       description:
         'Mehrere MP3 zu einer Datei zusammenfügen, kostenlos online: MP3, WAV, FLAC, M4A, OGG und OPUS verbinden, Ausgabe als MP3, WebM oder OGG. Ohne Registrierung.',
     },
@@ -25,7 +25,7 @@ export const PAGES: Record<PageKey, { url: string } & Record<Locale, LocaleMeta>
   app: {
     url: `${SITE_URL}app.html`,
     de: {
-      title: 'Playlist Konverter – Audio-Dateien zusammenfügen',
+      title: 'Wiedergabelisten-Konverter – Audio-Dateien zusammenfügen',
       description:
         'Mehrere Audio-Tracks (MP3, WAV, FLAC, M4A, OGG, OPUS) zu einer Datei zusammenfügen, als MP3, WebM (Opus) oder OGG (Vorbis).',
     },
@@ -38,26 +38,26 @@ export const PAGES: Record<PageKey, { url: string } & Record<Locale, LocaleMeta>
   faq: {
     url: `${SITE_URL}faq.html`,
     de: {
-      title: 'FAQ - Playlist Konverter',
+      title: 'FAQ – Wiedergabelisten-Konverter',
       description:
-        'Häufig gestellte Fragen zum Playlist Konverter - Audio-Dateien online zusammenfügen.',
+        'Häufig gestellte Fragen zum Wiedergabelisten-Konverter – Audio-Dateien online zusammenfügen.',
     },
     en: {
-      title: 'FAQ - Playlist Converter',
+      title: 'FAQ – Playlist Converter',
       description:
-        'Frequently asked questions about the Playlist Converter - merge audio files online.',
+        'Frequently asked questions about the Playlist Converter – merge audio files online.',
     },
   },
   funktion: {
     url: `${SITE_URL}funktion.html`,
     de: {
-      title: 'Anleitung - Playlist Konverter',
+      title: 'Anleitung – Wiedergabelisten-Konverter',
       description:
-        'Detaillierte Anleitung zur Nutzung des Playlist Konverters - Schritt für Schritt erklärt.',
+        'Ausführliche Anleitung zum Wiedergabelisten-Konverter – Schritt für Schritt erklärt.',
     },
     en: {
-      title: 'Guide - Playlist Converter',
-      description: 'Detailed guide to using the Playlist Converter - explained step by step.',
+      title: 'Guide – Playlist Converter',
+      description: 'Detailed guide to using the Playlist Converter – explained step by step.',
     },
   },
 }

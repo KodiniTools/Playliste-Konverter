@@ -69,9 +69,29 @@ describe('ToastContainer', () => {
 describe('SizeWarning', () => {
   function withTotalSize(bytes) {
     const store = useConverterStore()
-    store.files = bytes === null ? [] : [{ id: 1, name: 'a.mp3', size: bytes }]
+    // Gesamtgröße auf Dateien ≤ 500 MB verteilen (größere Einzeldateien markiert B4 extra)
+    const files = []
+    for (let rest = bytes ?? 0, id = 1; rest > 0; id++) {
+      const size = Math.min(rest, 500 * 1024 * 1024)
+      files.push({ id, name: `t${id}.mp3`, size })
+      rest -= size
+    }
+    store.files = files
     return mountWith(SizeWarning)
   }
+
+  it('B4: Datei über 500 MB → Hinweis mit Anzahl', () => {
+    const store = useConverterStore()
+    store.files = [
+      { id: 1, name: 'a.wav', size: 600 * 1024 * 1024 },
+      { id: 2, name: 'b.mp3', size: 1000 },
+    ]
+    const wrapper = mountWith(SizeWarning)
+    expect(wrapper.get('section').classes()).toContain('border-l-danger')
+    expect(wrapper.get('section').attributes('role')).toBe('alert')
+    expect(wrapper.text()).toContain('Dateien über 500 MB: 1')
+    expect(store.canConvert).toBe(false)
+  })
 
   it('rendert ohne Dateien nichts', () => {
     expect(withTotalSize(null).find('section').exists()).toBe(false)

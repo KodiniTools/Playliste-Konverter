@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { useToastStore } from './toast'
 import {
   MAX_PLAYLIST_SIZE,
+  MAX_FILE_SIZE,
   OUTPUT_FORMATS,
   AVAILABLE_BITRATES,
   isOutputFormat,
@@ -162,6 +163,16 @@ export const useConverterStore = defineStore('converter', () => {
   /** Noch nicht alle Dauern ermittelt. */
   const durationsPending = computed(() => files.value.some((f) => f.duration === undefined))
 
+  /** IDs der Tracks über 500 MB (B4): Der Server lehnt sie ab, also vorher markieren. */
+  const oversizedIds = computed(
+    () => new Set(files.value.filter((f) => f.size > MAX_FILE_SIZE).map((f) => f.id)),
+  )
+
+  /** Konvertieren erst möglich, wenn Playlist und jede Datei innerhalb der Grenzen liegen. */
+  const canConvert = computed(
+    () => files.value.length > 0 && !isOverSizeLimit.value && oversizedIds.value.size === 0,
+  )
+
   /** Mindestens eine Dauer konnte der Browser nicht lesen (Gesamtdauer ist dann ein Mindestwert). */
   const durationsIncomplete = computed(() => files.value.some((f) => f.duration === null))
 
@@ -224,6 +235,8 @@ export const useConverterStore = defineStore('converter', () => {
       void probeQueuedDurations()
       toastStore.success(t('toast.filesAdded', validFiles.length))
       if (duplicateCount > 0) toastStore.warning(t('toast.duplicates', duplicateCount))
+      const oversizedCount = validFiles.filter((f) => f.size > MAX_FILE_SIZE).length
+      if (oversizedCount > 0) toastStore.warning(t('toast.tooLarge', oversizedCount), 6000)
     }
 
     if (invalidCount > 0) {
@@ -413,6 +426,10 @@ export const useConverterStore = defineStore('converter', () => {
   }
 
   function convert() {
+    if (oversizedIds.value.size > 0) {
+      errorMessage.value = t('fileTooLarge.message', { n: oversizedIds.value.size })
+      return Promise.resolve()
+    }
     return runJob(null)
   }
 
@@ -752,6 +769,9 @@ export const useConverterStore = defineStore('converter', () => {
     durationsPending,
     durationsIncomplete,
     duplicateIds,
+    oversizedIds,
+    canConvert,
+    maxFileSize: MAX_FILE_SIZE,
     setOutputFormat,
     setBitrate,
     channels,

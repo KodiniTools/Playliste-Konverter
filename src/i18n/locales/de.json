@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Wiedergabeliste Konverter",
+    "title": "Wiedergabelisten-Konverter",
     "subtitle": "Mehrere Audio-Tracks zu einer Datei zusammenfügen – bis 5 GB"
   },
   "nav": {
@@ -87,6 +87,7 @@
     "errorDrop": "Fehler beim Verarbeiten der abgelegten Dateien",
     "errorFileSelect": "Fehler beim Lesen der ausgewählten Dateien",
     "pasteHint": "zum Einfügen aus Zwischenablage",
+    "pasteModifier": "Strg",
     "noPasteFiles": "Keine Audio-Dateien in der Zwischenablage gefunden",
     "errorPaste": "Fehler beim Einfügen aus der Zwischenablage"
   },
@@ -108,7 +109,8 @@
     "sortShuffle": "Zufall",
     "sorted": "Playlist sortiert: {mode}.",
     "duplicate": "Duplikat",
-    "duplicateHint": "Diese Datei ist bereits in der Playlist (gleicher Name und gleiche Größe)."
+    "duplicateHint": "Diese Datei ist bereits in der Playlist (gleicher Name und gleiche Größe).",
+    "tooLarge": "Zu groß (max. 500 MB)"
   },
   "toast": {
     "close": "Schließen",
@@ -120,7 +122,8 @@
     "cancelled": "Vorgang abgebrochen",
     "done": "Konvertierung abgeschlossen!",
     "connectionLost": "Verbindung zum Server verloren",
-    "duplicates": "{n} Datei ist bereits in der Playlist | {n} Dateien sind bereits in der Playlist"
+    "duplicates": "{n} Datei ist bereits in der Playlist | {n} Dateien sind bereits in der Playlist",
+    "tooLarge": "{n} Datei ist größer als 500 MB und kann nicht konvertiert werden | {n} Dateien sind größer als 500 MB und können nicht konvertiert werden"
   },
   "preview": {
     "play": "Track abspielen",
@@ -148,10 +151,12 @@
   },
   "download": {
     "title": "Konvertierung abgeschlossen!",
-    "subtitle": "Deine Playlist ist bereit zum Download",
+    "subtitle": "Ihre Playlist ist bereit zum Download",
     "fileSize": "Dateigröße",
     "button": "„{name}“ herunterladen",
     "newConversion": "Neue Konvertierung starten",
+    "preparing": "Datei wird vorbereitet …",
+    "alreadyDownloaded": "Die Datei wurde heruntergeladen und auf dem Server gelöscht. Für eine weitere Kopie bitte neu konvertieren.",
     "shareToPlayer": "An Ultimativen Musikplayer weitergeben",
     "shareToNormalizer": "Im Audio-Normalisierer öffnen",
     "sharing": "Wird übergeben …",
@@ -167,7 +172,7 @@
   },
   "image": {
     "title": "Playlist als Bild speichern",
-    "description": "Ein Bild der Titelliste zum Teilen, z. B. für Instagram. Wird nur in deinem Browser erzeugt.",
+    "description": "Ein Bild der Titelliste zum Teilen, z. B. für Instagram. Wird nur in Ihrem Browser erzeugt.",
     "format": "Format",
     "formatSquare": "1:1",
     "formatPortrait": "2:3",
@@ -198,7 +203,7 @@
     "kicker": "Playlist",
     "meta": "{count} Titel · {duration}",
     "more": "+ {count} weitere Titel",
-    "footer": "Erstellt mit dem Playlist Konverter · kodinitools.com"
+    "footer": "Erstellt mit dem Wiedergabelisten-Konverter · kodinitools.com"
   },
   "button": {
     "convert": "Track(s) konvertieren"
@@ -207,7 +212,7 @@
     "reset": "Zurücksetzen",
     "playlistTooLarge": "Der Server hat den Upload abgelehnt: Die Playlist ist größer als {max}. Bitte Dateien entfernen.",
     "fileTooLarge": "Der Server hat den Upload abgelehnt: Eine Datei ist größer als {max}.",
-    "serverStorage": "Der Server hat gerade zu wenig freien Speicher. Bitte versuche es in ein paar Minuten erneut.",
+    "serverStorage": "Der Server hat gerade zu wenig freien Speicher. Bitte versuchen Sie es in ein paar Minuten erneut.",
     "rateLimited": "Zu viele Anfragen in kurzer Zeit. Bitte einen Moment warten und erneut versuchen.",
     "noFiles": "Keine Dateien ausgewählt.",
     "uploadFailed": "Der Upload ist fehlgeschlagen. Bitte erneut versuchen.",
@@ -219,7 +224,7 @@
     "alreadyConverting": "Diese Playlist wird bereits konvertiert.",
     "internal": "Interner Serverfehler. Bitte später erneut versuchen.",
     "invalidCover": "Das Cover muss ein JPEG- oder PNG-Bild bis 5 MB sein.",
-    "uploadInterrupted": "Der Upload wurde unterbrochen. Bereits übertragene Dateien bleiben eine Stunde auf dem Server, du kannst den Upload fortsetzen.",
+    "uploadInterrupted": "Der Upload wurde unterbrochen. Bereits übertragene Dateien bleiben eine Stunde auf dem Server, Sie können den Upload fortsetzen.",
     "resume": "Upload fortsetzen",
     "resumeExpired": "Der unterbrochene Upload ist auf dem Server nicht mehr vorhanden. Bitte die Konvertierung neu starten."
   },
@@ -229,6 +234,10 @@
     "currentSize": "Aktuelle Größe",
     "maxSize": "Maximale Größe",
     "overBy": "Überschreitung um"
+  },
+  "fileTooLarge": {
+    "title": "Datei zu groß",
+    "message": "Dateien über 500 MB: {n}. Der Server nimmt pro Datei höchstens 500 MB an. Bitte entfernen Sie die markierten Dateien, um fortzufahren."
   },
   "sizeOk": {
     "title": "Playlist bereit!",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { ref, computed, watch, onMounted } from 'vue'
+  import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
   import { useConverterStore } from './stores/converter'
   import { useUIStore } from './stores/ui'
   import { useI18n } from 'vue-i18n'
@@ -18,6 +18,8 @@
   import { getSharedFiles, clearSharedFiles } from './utils/sharedFileRepository'
   import { logger } from './utils/logger'
   import { isSharedSource } from './constants'
+  import { filesFromDataTransfer, hasDraggedFiles } from './utils/dropFiles'
+  import { useToastStore } from './stores/toast'
 
   const store = useConverterStore()
   const uiStore = useUIStore()
@@ -87,9 +89,52 @@
     }, 6000)
   }
 
+  // --- Dateien auf der ganzen App-Fläche ablegen (B3) ---
+  // Ohne diese Handler öffnet der Browser eine neben das Ablagefeld gezogene
+  // Datei im Tab, und die Playlist ist verloren.
+  const toastStore = useToastStore()
+
+  function onWindowDragOver(e: DragEvent) {
+    if (!hasDraggedFiles(e.dataTransfer)) return
+    e.preventDefault()
+    if (e.dataTransfer) e.dataTransfer.dropEffect = store.status === 'idle' ? 'copy' : 'none'
+  }
+
+  async function onWindowDrop(e: DragEvent) {
+    // Ablagefeld hat die Dateien schon übernommen
+    if (e.defaultPrevented || !hasDraggedFiles(e.dataTransfer)) return
+    e.preventDefault()
+    if (store.status !== 'idle') return
+    try {
+      const files = await filesFromDataTransfer(e.dataTransfer, {
+        fileAccess: () => toastStore.warning(t('uploader.errorFileAccess')),
+        directoryAccess: () => toastStore.warning(t('uploader.errorDirectoryAccess')),
+      })
+      if (files.length > 0) store.addFiles(files)
+    } catch {
+      toastStore.error(t('uploader.errorDrop'))
+    }
+  }
+
+  /** Rückfrage beim Schließen/Neuladen, solange hochgeladen oder konvertiert wird (B3). */
+  function onBeforeUnload(e: BeforeUnloadEvent) {
+    if (store.status !== 'uploading' && store.status !== 'converting') return
+    e.preventDefault()
+    e.returnValue = ''
+  }
+
   onMounted(() => {
+    window.addEventListener('dragover', onWindowDragOver)
+    window.addEventListener('drop', onWindowDrop)
+    window.addEventListener('beforeunload', onBeforeUnload)
     const source = new URLSearchParams(window.location.search).get('source')
     if (isSharedSource(source)) loadSharedFiles()
+  })
+
+  onUnmounted(() => {
+    window.removeEventListener('dragover', onWindowDragOver)
+    window.removeEventListener('drop', onWindowDrop)
+    window.removeEventListener('beforeunload', onBeforeUnload)
   })
 </script>
 
@@ -147,7 +192,7 @@
           <button
             v-if="store.files.length > 0"
             type="button"
-            :disabled="store.isOverSizeLimit"
+            :disabled="!store.canConvert"
             class="converter-submit w-full rounded-md bg-accent-fill py-3 text-lg font-semibold text-on-accent-fill transition-colors hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-accent-fill"
             @click="store.convert"
           >

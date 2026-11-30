@@ -10,7 +10,9 @@
    */
   const props = defineProps<{ item: PlaylistItem }>()
   const store = useConverterStore()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  // Deutsch mit Komma wie im Hinweis „3:02,5“ (B9)
+  const decimal = () => (locale.value === 'de' ? ',' : '.')
   const uid = useId()
 
   const startText = ref('')
@@ -18,16 +20,16 @@
   const invalid = ref(false)
 
   watch(
-    () => [props.item.trimStart, props.item.trimEnd] as const,
+    () => [props.item.trimStart, props.item.trimEnd, locale.value] as const,
     ([start, end]) => {
-      startText.value = start !== undefined ? formatTrimTime(start) : ''
-      endText.value = end !== undefined ? formatTrimTime(end) : ''
+      startText.value = start !== undefined ? formatTrimTime(start, decimal()) : ''
+      endText.value = end !== undefined ? formatTrimTime(end, decimal()) : ''
     },
     { immediate: true },
   )
 
   const lengthText = () =>
-    typeof props.item.duration === 'number' ? formatTrimTime(props.item.duration) : ''
+    typeof props.item.duration === 'number' ? formatTrimTime(props.item.duration, decimal()) : ''
 
   function apply() {
     const start = startText.value.trim() === '' ? null : parseTime(startText.value)

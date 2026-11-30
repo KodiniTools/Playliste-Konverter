@@ -12,6 +12,9 @@ export const STATUS_POLL_TIMEOUT = 10_000
 // Sitzung = Uploads + Ausgabe, bis zu 3 Konvertierungen parallel.
 export const MAX_PLAYLIST_SIZE = 5 * 1024 * 1024 * 1024
 
+// Höchstgröße pro Datei: so nimmt der Server sie an (server/config.js, B4)
+export const MAX_FILE_SIZE = 500 * 1024 * 1024
+
 // Schwellenwerte für gestaffelte Größenwarnungen (50 % und 80 % des Limits)
 export const SIZE_THRESHOLD_YELLOW = 2.5 * 1024 * 1024 * 1024 // 2.5 GB
 export const SIZE_THRESHOLD_ORANGE = 4 * 1024 * 1024 * 1024 // 4 GB

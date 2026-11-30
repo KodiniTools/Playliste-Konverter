@@ -42,6 +42,16 @@
         showOverBy: true,
       }
     }
+    if (store.oversizedIds.size > 0) {
+      return {
+        icon: 'error' as const,
+        role: 'alert',
+        edgeClass: 'border-l-danger',
+        titleKey: 'fileTooLarge.title',
+        messageKey: 'fileTooLarge.message',
+        showOverBy: false,
+      }
+    }
     if (isOrangeWarning.value) {
       return {
         icon: 'pending' as const,
@@ -88,7 +98,7 @@
           {{ t(variant.titleKey) }}
         </h3>
         <p class="mb-3 text-md text-ink-2">
-          {{ t(variant.messageKey, { maxSize: maxSizeFormatted }) }}
+          {{ t(variant.messageKey, { maxSize: maxSizeFormatted, n: store.oversizedIds.size }) }}
         </p>
 
         <!-- Size Details: Werte in ink, weil Statusfarben auf surface-2 im Light-Theme unter 4.5:1 liegen -->

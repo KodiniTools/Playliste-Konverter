@@ -33,6 +33,18 @@
   let savingPromise: Promise<void> | null = null
   let objectUrl: string | null = null
 
+  /**
+   * Ohne Dateidialog (Firefox, Safari) wird die Ausgabe bis zu dieser Größe erst
+   * in den Zwischenspeicher geladen (B2): So funktionieren ein zweiter Download
+   * und die Weitergabe auch, nachdem der Server die Datei gelöscht hat.
+   */
+  const BLOB_DOWNLOAD_LIMIT = 1024 * 1024 * 1024
+
+  /** Direkter Download ist gelaufen: Die Datei liegt nicht mehr auf dem Server. */
+  const downloadedDirect = ref(false)
+  /** Datei wird für den Download in den Zwischenspeicher geladen. */
+  const preparing = ref(false)
+
   /** Download-URL der fertigen Datei (die Komponente erscheint erst im Status done). */
   function downloadUrl(): string {
     return store.downloadUrl ?? ''
@@ -102,6 +114,44 @@
     if (objectUrl) URL.revokeObjectURL(objectUrl)
   })
 
+  /** Direkter Link (große Dateien, Fehler-Fallback); danach ist die Session weg. */
+  function directDownload() {
+    downloadedDirect.value = true
+    window.location.href = downloadUrl()
+  }
+
+  /** Download ohne Dateidialog: bis 1 GB über den Zwischenspeicher, sonst direkt. */
+  async function downloadWithoutPicker(filename: string) {
+    if (outputBlob) {
+      // Datei schon geladen (Download oder Weitergabe) – Session ist evtl. schon weg
+      downloadCachedBlob(outputBlob, filename)
+      return
+    }
+    if (downloadedDirect.value) {
+      toast.info(t('download.alreadyDownloaded'), 6000)
+      return
+    }
+    const size = store.outputFileSize ?? 0
+    if (size <= 0 || size > BLOB_DOWNLOAD_LIMIT) {
+      directDownload()
+      return
+    }
+    preparing.value = true
+    try {
+      downloadCachedBlob(await loadOutputBlob(), filename)
+    } catch (err) {
+      logger.error('Download fehlgeschlagen:', err)
+      if (err instanceof Error && err.message === 'HTTP 404') {
+        // Session schon gelöscht: nicht auf die Fehlerseite des Servers wechseln
+        toast.error(t('download.alreadyDownloaded'), 6000)
+      } else {
+        directDownload()
+      }
+    } finally {
+      preparing.value = false
+    }
+  }
+
   const currentFormat = computed(() => store.outputFormat || 'mp3')
   const formatConfig = computed(() => OUTPUT_FORMATS[currentFormat.value] ?? OUTPUT_FORMATS.mp3)
 
@@ -131,12 +181,8 @@
         }
 
         logger.info('Datei gespeichert')
-      } else if (outputBlob) {
-        // Datei wurde bereits für eine Weitergabe geladen – Session ist evtl. schon weg
-        downloadCachedBlob(outputBlob, filename)
       } else {
-        // Fallback für ältere Browser
-        window.location.href = downloadUrl()
+        await downloadWithoutPicker(filename)
       }
     } catch (err) {
       // Benutzer hat den Dialog abgebrochen oder Fehler aufgetreten
@@ -144,7 +190,7 @@
         logger.error('Download fehlgeschlagen:', err)
         // Fallback bei Fehler
         if (outputBlob) downloadCachedBlob(outputBlob, filename)
-        else window.location.href = downloadUrl()
+        else directDownload()
       }
     }
   }
@@ -224,6 +270,11 @@
    */
   async function handleShare(target: ShareTarget) {
     if (sharingId.value) return
+    if (downloadedDirect.value && !outputBlob) {
+      // Nach einem direkten Download (große Datei) ist sie auf dem Server gelöscht (B2)
+      toast.info(t('download.alreadyDownloaded'), 6000)
+      return
+    }
     sharingId.value = target.id
 
     // Tab synchron im Klick öffnen, sonst blockiert der Popup-Blocker.
@@ -269,11 +320,19 @@
 
     <button
       type="button"
-      class="inline-flex h-control-lg items-center rounded-md bg-accent-fill px-6 text-md font-semibold text-on-accent-fill transition-colors hover:bg-accent-fill-hover"
+      class="inline-flex h-control-lg items-center rounded-md bg-accent-fill px-6 text-md font-semibold text-on-accent-fill transition-colors hover:bg-accent-fill-hover disabled:cursor-wait disabled:opacity-60"
+      :disabled="preparing"
+      :aria-busy="preparing"
+      data-testid="download-output"
       @click="handleDownload"
     >
-      {{ t('download.button', { name: store.outputFileName }) }}
+      {{
+        preparing ? t('download.preparing') : t('download.button', { name: store.outputFileName })
+      }}
     </button>
+    <p v-if="downloadedDirect" class="mt-3 text-sm text-ink-2" data-testid="download-gone">
+      {{ t('download.alreadyDownloaded') }}
+    </p>
 
     <div class="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
       <button

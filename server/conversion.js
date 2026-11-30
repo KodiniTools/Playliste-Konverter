@@ -477,10 +477,11 @@ async function runConversion(session) {
     session.status = 'converting'
     session.progress = Math.max(session.progress || 0, 1)
 
+    // Kopieren nur, wenn keine Eingabe über der gewählten Bitrate liegt (B1).
     // Mono gewünscht: Kopieren nur, wenn die Eingaben schon Mono sind.
     // Übergänge (N4), Lautheit (N5) und Trimmen (N9) brauchen immer die Neukodierung.
     const streamCopy =
-      canStreamCopy(probes, fmt.streamCopyCodec) &&
+      canStreamCopy(probes, fmt.streamCopyCodec, session.bitrate) &&
       (session.channels !== 1 || probes.every((p) => p.channels === 1)) &&
       session.transition.type === 'none' &&
       !session.loudnorm &&
@@ -523,6 +524,8 @@ async function runConversion(session) {
     session.proc = null
     session.decoder = null
     session.procs = null
+    // Ende der Konvertierung zählt als Aktivität: 1 h Zeit zum Herunterladen (B5)
+    session.updatedAt = Date.now()
   }
 }
 
