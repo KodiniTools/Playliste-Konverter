@@ -37,7 +37,8 @@ export function formatDuration(seconds: number | null | undefined): string {
 /**
  * Zeitangabe für das Trimmen: m:ss, mit Zehnteln nur wenn nötig (1:05.5).
  */
-export function formatTrimTime(seconds: number): string {
+/** decimal: Dezimalzeichen der Sprache (Deutsch „,“, B9); parseTime nimmt beide an. */
+export function formatTrimTime(seconds: number, decimal: ',' | '.' = '.'): string {
   const tenths = Math.round(seconds * 10)
   const whole = Math.floor(tenths / 10)
   const fraction = tenths % 10
@@ -46,7 +47,7 @@ export function formatTrimTime(seconds: number): string {
   const secs = (whole % 60).toString().padStart(2, '0')
   const base =
     hours > 0 ? `${hours}:${mins.toString().padStart(2, '0')}:${secs}` : `${mins}:${secs}`
-  return fraction > 0 ? `${base}.${fraction}` : base
+  return fraction > 0 ? `${base}${decimal}${fraction}` : base
 }
 
 /**

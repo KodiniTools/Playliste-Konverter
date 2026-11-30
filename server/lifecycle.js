@@ -24,6 +24,22 @@ async function removeSession(sessionId) {
   await fsp.rm(sessionDirPath(sessionId), { recursive: true, force: true }).catch(() => {})
 }
 
+// Notbremse für laufende Jobs, falls der Watchdog abgeschaltet ist (B5)
+const ACTIVE_MAX_AGE = 12 * 60 * 60 * 1000
+
+/**
+ * Darf eine Session beim periodischen Aufräumen entfernt werden?
+ * Aktivität = letzter Upload, Start oder Ende der Konvertierung (updatedAt).
+ * Wartende oder laufende Konvertierungen bleiben erhalten (B5).
+ */
+function isExpired(session, now, maxAge = SESSION_MAX_AGE) {
+  const last = session.updatedAt || session.createdAt || 0
+  if (session.status === 'queued' || session.status === 'converting') {
+    return now - last > ACTIVE_MAX_AGE
+  }
+  return now - last > maxAge
+}
+
 /** Periodischer Cleanup: Sessions ohne Aktivität seit > 1 h entfernen. */
 async function periodicCleanup() {
   const now = Date.now()
@@ -31,10 +47,7 @@ async function periodicCleanup() {
     if (now - cancelledAt > SESSION_MAX_AGE) cancelledIds.delete(id)
   }
   for (const [id, session] of sessions) {
-    // Letzter Upload zählt: lange Uploads und Fortsetzen (N10) bleiben erhalten
-    if (now - (session.updatedAt || session.createdAt) > SESSION_MAX_AGE) {
-      await removeSession(id)
-    }
+    if (isExpired(session, now)) await removeSession(id)
   }
   // Verwaiste Verzeichnisse (z. B. nach Neustart) ebenfalls entfernen.
   try {
@@ -57,4 +70,4 @@ async function periodicCleanup() {
   }
 }
 
-module.exports = { removeSession, periodicCleanup }
+module.exports = { removeSession, periodicCleanup, isExpired, ACTIVE_MAX_AGE }

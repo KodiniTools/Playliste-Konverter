@@ -260,16 +260,16 @@ describe('Unterseiten FAQ und Anleitung', () => {
     const de = (bytes) => gb(bytes).toLocaleString('de-DE')
     const en = (bytes) => gb(bytes).toLocaleString('en-US')
 
-    expect(guideHtml).toContain(`max. ${de(MAX_PLAYLIST_SIZE)} GB Gesamtgröße`)
-    expect(guideHtml).toContain(`max. ${en(MAX_PLAYLIST_SIZE)} GB total size`)
+    expect(guideHtml).toContain(`${de(MAX_PLAYLIST_SIZE)} GB pro Playlist`)
+    expect(guideHtml).toContain(`${en(MAX_PLAYLIST_SIZE)} GB per playlist`)
     expect(guideHtml).toContain(`<td>&lt; ${de(SIZE_THRESHOLD_YELLOW)} GB</td>`)
     expect(guideHtml).toContain(`<td>ab ${de(SIZE_THRESHOLD_YELLOW)} GB</td>`)
     expect(guideHtml).toContain(`<td>ab ${de(SIZE_THRESHOLD_ORANGE)} GB</td>`)
     expect(guideHtml).toContain(`<td>&gt; ${de(MAX_PLAYLIST_SIZE)} GB</td>`)
     expect(guideHtml).toContain(`<td>from ${en(SIZE_THRESHOLD_YELLOW)} GB</td>`)
     expect(guideHtml).toContain(`<td>from ${en(SIZE_THRESHOLD_ORANGE)} GB</td>`)
-    expect(faqHtml).toContain(`bis zu ${de(MAX_PLAYLIST_SIZE)} GB groß`)
-    expect(faqHtml).toContain(`up to ${en(MAX_PLAYLIST_SIZE)} GB in total`)
+    expect(faqHtml).toContain(`${de(MAX_PLAYLIST_SIZE)} GB pro Playlist`)
+    expect(faqHtml).toContain(`${en(MAX_PLAYLIST_SIZE)} GB per playlist`)
     for (const status of ['success', 'info', 'warning', 'danger']) {
       expect(guideHtml).toContain(`status-dot status-${status}`)
     }

@@ -1,99 +1,38 @@
 <script setup lang="ts">
-  import { ref, onMounted, onUnmounted } from 'vue'
+  import { ref, computed, onMounted, onUnmounted } from 'vue'
   import { useConverterStore } from '../stores/converter'
   import { useToastStore } from '../stores/toast'
   import { useI18n } from 'vue-i18n'
   import { ACCEPT_ATTRIBUTE, isAcceptedAudioFile } from '../constants'
+  import { filesFromDataTransfer } from '../utils/dropFiles'
 
   const store = useConverterStore()
   const toastStore = useToastStore()
   const { t } = useI18n()
   const isDragging = ref(false)
 
+  /** Taste für Einfügen: ⌘ auf Apple-Geräten, sonst Strg/Ctrl je nach Sprache (B8). */
+  function isApplePlatform(): boolean {
+    const nav = navigator as Navigator & { userAgentData?: { platform?: string } }
+    const platform = nav.userAgentData?.platform || nav.platform || ''
+    return /mac|iphone|ipad|ipod/i.test(platform)
+  }
+  const pasteModifier = computed(() => (isApplePlatform() ? '⌘' : t('uploader.pasteModifier')))
+
+  const dropWarnings = {
+    fileAccess: () => toastStore.warning(t('uploader.errorFileAccess')),
+    directoryAccess: () => toastStore.warning(t('uploader.errorDirectoryAccess')),
+  }
+
   async function onDrop(e: DragEvent) {
     isDragging.value = false
 
     try {
-      const items = e.dataTransfer?.items
-      if (items && items.length > 0) {
-        const files: File[] = []
-        const promises: Promise<void>[] = []
-
-        for (const item of items) {
-          const entry = item.webkitGetAsEntry?.()
-          if (entry?.isDirectory) {
-            promises.push(readDirectoryEntries(entry as FileSystemDirectoryEntry, files))
-          } else if (entry?.isFile) {
-            promises.push(
-              new Promise<void>((resolve) => {
-                ;(entry as FileSystemFileEntry).file(
-                  (f) => {
-                    files.push(f)
-                    resolve()
-                  },
-                  () => {
-                    toastStore.warning(t('uploader.errorFileAccess'))
-                    resolve()
-                  },
-                )
-              }),
-            )
-          }
-        }
-
-        await Promise.all(promises)
-        if (files.length > 0) {
-          store.addFiles(files)
-          return
-        }
-      }
-
-      if (e.dataTransfer?.files?.length) {
-        store.addFiles(e.dataTransfer.files)
-      }
+      const files = await filesFromDataTransfer(e.dataTransfer, dropWarnings)
+      if (files.length > 0) store.addFiles(files)
     } catch {
       toastStore.error(t('uploader.errorDrop'))
     }
-  }
-
-  function readDirectoryEntries(dirEntry: FileSystemDirectoryEntry, files: File[]): Promise<void> {
-    return new Promise<void>((resolve) => {
-      const reader = dirEntry.createReader()
-      const readBatch = () => {
-        reader.readEntries(
-          (entries) => {
-            if (!entries.length) {
-              resolve()
-              return
-            }
-            const promises = entries.map((entry) => {
-              if (entry.isDirectory)
-                return readDirectoryEntries(entry as FileSystemDirectoryEntry, files)
-              if (entry.isFile)
-                return new Promise<void>((res) => {
-                  ;(entry as FileSystemFileEntry).file(
-                    (f) => {
-                      files.push(f)
-                      res()
-                    },
-                    () => {
-                      toastStore.warning(t('uploader.errorFileAccess'))
-                      res()
-                    },
-                  )
-                })
-              return Promise.resolve()
-            })
-            Promise.all(promises).then(readBatch)
-          },
-          () => {
-            toastStore.warning(t('uploader.errorDirectoryAccess'))
-            resolve()
-          },
-        )
-      }
-      readBatch()
-    })
   }
 
   function onFileSelect(e: Event) {
@@ -255,7 +194,8 @@
     <div class="mt-5 flex flex-wrap items-center justify-center gap-1.5 text-xs text-ink-3">
       <kbd
         class="inline-flex items-center rounded-sm border border-line-strong bg-surface-2 px-1.5 py-0.5 font-mono leading-tight text-ink-2"
-        >Strg</kbd
+        data-testid="paste-modifier"
+        >{{ pasteModifier }}</kbd
       >
       <span>+</span>
       <kbd

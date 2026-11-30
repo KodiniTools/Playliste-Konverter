@@ -80,7 +80,7 @@ describe('app.html', () => {
 
   it('hat einen Titel ohne „WebM“-Fixierung und eine Meta-Description', () => {
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
-    expect(title).toContain('Playlist Konverter')
+    expect(title).toContain('Wiedergabelisten-Konverter')
     expect(title).not.toMatch(/WebM/)
     expect(html).toMatch(/<meta name="description" content="[^"]+MP3[^"]+">/)
   })

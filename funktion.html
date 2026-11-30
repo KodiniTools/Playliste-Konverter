@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Detaillierte Anleitung zur Nutzung des Playlist Konverters - Schritt für Schritt erklärt.">
-  <title>Anleitung - Playlist Konverter</title>
+  <meta name="description" content="Ausführliche Anleitung zum Wiedergabelisten-Konverter – Schritt für Schritt erklärt.">
+  <title>Anleitung – Wiedergabelisten-Konverter</title>
   <link rel="canonical" href="https://kodinitools.com/playlistkonverter/funktion.html">
   <link rel="alternate" hreflang="de" href="https://kodinitools.com/playlistkonverter/funktion.html">
   <link rel="alternate" hreflang="en" href="https://kodinitools.com/playlistkonverter/funktion.html?lang=en">
@@ -47,10 +47,10 @@
   <!-- Seiteninhalt in #app: die Partial-Regeln (body > :not(#app)) treffen so nur Nav, Footer, Cookie-Banner -->
   <main id="app" class="landing">
   <!-- Page Navigation -->
-  <nav class="page-nav" aria-label="Wiedergabeliste Konverter">
+  <nav class="page-nav" aria-label="Wiedergabelisten-Konverter">
     <div class="nav-container converter-nav">
       <a href="./" class="converter-brand">
-        <span data-i18n="nav.logo">Wiedergabeliste Konverter</span>
+        <span data-i18n="nav.logo">Wiedergabelisten-Konverter</span>
       </a>
       <div class="nav-links">
         <a href="./app.html" class="nav-link" data-i18n="nav.converter">Konverter</a>
@@ -70,9 +70,9 @@
         </svg>
         <span data-i18n="guide.badge">Schritt-für-Schritt Anleitung</span>
       </div>
-      <h1 class="guide-hero-title" data-i18n="guide.title">So nutzt du den Playlist Konverter</h1>
+      <h1 class="guide-hero-title" data-i18n="guide.title">So nutzen Sie den Wiedergabelisten-Konverter</h1>
       <p class="guide-hero-description" data-i18n="guide.description">
-        Eine detaillierte Anleitung für Erstbenutzer - von Upload bis Download erklärt.
+        Eine ausführliche Anleitung für Erstbenutzer – vom Hinzufügen der Dateien bis zum Download.
       </p>
     </div>
   </section>
@@ -104,7 +104,7 @@
         <div class="cta-content">
           <h2 class="cta-title" data-i18n="cta.title">Bereit zum Starten?</h2>
           <p class="cta-description" data-i18n="cta.description">
-            Konvertiere jetzt deine Audio-Dateien - kostenlos und ohne Registrierung.
+            Fügen Sie jetzt Ihre Audio-Dateien zusammen – kostenlos und ohne Registrierung.
           </p>
           <a href="./app.html" class="btn btn-primary">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -125,17 +125,17 @@
     // Translations
     const translations = {
       de: {
-        'nav.logo': 'Wiedergabeliste Konverter',
+        'nav.logo': 'Wiedergabelisten-Konverter',
         'nav.converter': 'Konverter',
         'nav.faq': 'FAQ',
         'nav.guide': 'Anleitung',
         'guide.badge': 'Schritt-für-Schritt Anleitung',
-        'guide.title': 'So nutzt du den Playlist Konverter',
-        'guide.description': 'Eine detaillierte Anleitung für Erstbenutzer - von Upload bis Download erklärt.',
+        'guide.title': 'So nutzen Sie den Wiedergabelisten-Konverter',
+        'guide.description': 'Eine ausführliche Anleitung für Erstbenutzer – vom Hinzufügen der Dateien bis zum Download.',
         'quickstart.tag': 'Schnellstart',
         'quickstart.title': 'In 5 Schritten zum Ziel',
         'cta.title': 'Bereit zum Starten?',
-        'cta.description': 'Konvertiere jetzt deine Audio-Dateien - kostenlos und ohne Registrierung.',
+        'cta.description': 'Fügen Sie jetzt Ihre Audio-Dateien zusammen – kostenlos und ohne Registrierung.',
         'cta.button': 'Zur Anwendung'
       },
       en: {
@@ -145,7 +145,7 @@
         'nav.guide': 'Guide',
         'guide.badge': 'Step-by-Step Guide',
         'guide.title': 'How to use the Playlist Converter',
-        'guide.description': 'A detailed guide for first-time users - from upload to download.',
+        'guide.description': 'A detailed guide for first-time users – from adding files to the download.',
         'quickstart.tag': 'Quickstart',
         'quickstart.title': 'Get it done in 5 steps',
         'cta.title': 'Ready to Start?',
@@ -157,18 +157,18 @@
     // Quickstart Data
     const quickstartData = {
       de: [
-        'App öffnen',
-        'Dateien hochladen',
-        'Reihenfolge anpassen',
-        'Format wählen',
-        'Konvertieren & Download'
+        'Dateien hinzufügen',
+        'Reihenfolge festlegen',
+        'Format und Qualität wählen',
+        'Konvertieren',
+        'Herunterladen'
       ],
       en: [
-        'Open App',
-        'Upload Files',
-        'Arrange Order',
-        'Choose Format',
-        'Convert & Download'
+        'Add Files',
+        'Set the Order',
+        'Choose Format and Quality',
+        'Convert',
+        'Download'
       ]
     };
 
@@ -176,168 +176,177 @@
     const guideData = {
       de: [
         {
-          title: 'Die App starten',
+          title: 'Den Konverter öffnen',
           content: `
-            <p>Öffne die Anwendung im Browser. Du landest auf der <strong>Landing-Page</strong>, die dir einen Überblick über alle Funktionen gibt. Klicke auf den Button <strong>"App starten"</strong> oder <strong>"Jetzt ausprobieren"</strong>, um zur Konverter-Anwendung zu gelangen.</p>
+            <p>Auf der Startseite erklärt der Wiedergabelisten-Konverter seine Funktionen. Mit <strong>„Jetzt starten“</strong> oder dem Reiter <strong>„Konverter“</strong> öffnen Sie das Werkzeug. Links liegt das Ablagefeld mit der Playlist, rechts stehen die Einstellungen.</p>
             <div class="guide-tip">
               <div class="guide-tip-title">Tipp</div>
-              <div class="guide-tip-text">Die App funktioniert am besten in modernen Browsern wie Chrome, Firefox, Edge oder Safari.</div>
+              <div class="guide-tip-text">Der Konverter läuft in aktuellen Browsern wie Chrome, Firefox, Edge und Safari, auch auf Tablet und Smartphone.</div>
             </div>
           `
         },
         {
-          title: 'Audio-Dateien hochladen',
+          title: 'Audio-Dateien hinzufügen',
           content: `
-            <p>Es gibt zwei Möglichkeiten, Dateien hinzuzufügen:</p>
+            <p>Es gibt mehrere Wege:</p>
             <div class="guide-options">
               <div class="guide-option">
-                <div class="guide-option-title">Option A: Drag & Drop (empfohlen)</div>
-                <div class="guide-option-text">Öffne den Datei-Explorer deines Computers, wähle die gewünschten Audio-Dateien aus und ziehe sie direkt in den markierten Upload-Bereich.</div>
+                <div class="guide-option-title">Dateien auswählen</div>
+                <div class="guide-option-text">Klicken Sie auf „Dateien auswählen“ und markieren Sie eine oder mehrere Audio-Dateien.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Option B: Datei-Auswahl</div>
-                <div class="guide-option-text">Klicke auf den Button "Dateien auswählen", navigiere zu deinen Audio-Dateien und wähle eine oder mehrere Dateien aus.</div>
+                <div class="guide-option-title">Ordner auswählen</div>
+                <div class="guide-option-text">Übernimmt alle Audio-Dateien eines Ordners samt Unterordnern, z. B. ein ganzes Album. Andere Dateien wie Bilder werden übersprungen.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Ziehen und ablegen</div>
+                <div class="guide-option-text">Ziehen Sie Dateien oder Ordner auf das Feld „Audio-Dateien hier ablegen“ oder irgendwo auf die App.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Einfügen</div>
+                <div class="guide-option-text">Kopierte Dateien fügen Sie mit Strg+V (Mac: ⌘+V) ein.</div>
               </div>
             </div>
-            <p><strong>Unterstützte Formate:</strong> MP3 (.mp3), WAV (.wav), FLAC (.flac), M4A/AAC (.m4a, .aac), OGG (.ogg), OPUS (.opus)</p>
-            <p><strong>Limits:</strong> Max. 500 MB pro Datei, max. 5 GB Gesamtgröße, beliebig viele Dateien</p>
+            <p><strong>Unterstützte Formate:</strong> MP3 (.mp3), WAV (.wav), FLAC (.flac), M4A/AAC (.m4a, .aac), OGG (.ogg), OPUS (.opus). Sie können die Formate beliebig mischen.</p>
+            <p><strong>Grenzen:</strong> höchstens 500 MB pro Datei und 5 GB pro Playlist, beliebig viele Dateien.</p>
             <div class="guide-tip">
               <div class="guide-tip-title">Hinweis</div>
-              <div class="guide-tip-text">Nach dem Hochladen erscheint eine Bestätigung: "X Dateien hinzugefügt"</div>
+              <div class="guide-tip-text">Neue Dateien kommen ans Ende der Playlist; eine Meldung bestätigt „… Dateien hinzugefügt“. Hochgeladen wird erst beim Konvertieren. Aus dem Audio-Normalizer übernehmen Sie Dateien direkt über „Weiterleiten an“.</div>
             </div>
           `
         },
         {
-          title: 'Die Playlist verwalten',
+          title: 'Die Playlist bearbeiten',
           content: `
-            <p>Nach dem Upload siehst du deine Dateien in einer Liste:</p>
+            <p>Die Tracks werden genau in der Reihenfolge der Playlist zusammengefügt.</p>
             <div class="guide-options">
               <div class="guide-option">
                 <div class="guide-option-title">Reihenfolge ändern</div>
-                <div class="guide-option-text">Klicke auf einen Track und halte die Maustaste gedrückt. Ziehe den Track an die gewünschte Position und lasse los.</div>
+                <div class="guide-option-text">Ziehen Sie einen Track mit der Maus an die gewünschte Stelle, nutzen Sie die Pfeile „Nach oben“/„Nach unten“ in der Zeile oder drücken Sie Alt+↑/↓.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Audio-Vorschau</div>
-                <div class="guide-option-text">Klicke auf den Play-Button (▶) neben einem Track. Die Musik wird im Browser abgespielt und ein Fortschrittsbalken zeigt die aktuelle Position.</div>
+                <div class="guide-option-title">Sortieren</div>
+                <div class="guide-option-text">Ab zwei Tracks ordnet „Sortieren“ die Liste nach A–Z oder Tracknummer im Dateinamen, kehrt sie um oder mischt sie („Zufall“).</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Dateien entfernen</div>
-                <div class="guide-option-text">Einzelne Datei: Klicke auf das X neben dem Track. Alle Dateien: Klicke auf "Alle entfernen".</div>
+                <div class="guide-option-title">Anhören</div>
+                <div class="guide-option-text">Der Play-Knopf in der Zeile startet die Vorschau. Die Player-Leiste unten springt zum vorherigen oder nächsten Track; ihre Lautstärke gilt nur für die Vorschau.</div>
               </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Zuschneiden</div>
+                <div class="guide-option-text">Über „Zuschneiden“ legen Sie Start und Ende als Minuten:Sekunden fest, z. B. 0:15 oder 3:02,5. „Ganzen Track verwenden“ hebt den Zuschnitt auf.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Entfernen</div>
+                <div class="guide-option-text">Einzelne Datei: X am Ende der Zeile. Alle Dateien: „Alle entfernen“.</div>
+              </div>
+            </div>
+            <div class="guide-tip">
+              <div class="guide-tip-title">Hinweis</div>
+              <div class="guide-tip-text">Über der Liste stehen Zahl der Tracks, Gesamtgröße und Gesamtdauer. „Duplikat“ markiert eine Datei, die mit gleichem Namen und gleicher Größe schon in der Liste steht.</div>
             </div>
           `
         },
         {
-          title: 'Größenwarnungen verstehen',
+          title: 'Größenhinweise verstehen',
           content: `
-            <p>Die App zeigt dir automatisch Warnungen basierend auf der Gesamtgröße deiner Dateien:</p>
+            <p>Unter den Einstellungen zeigt die App, ob Ihre Playlist in die Grenzen passt:</p>
             <table class="warning-table">
               <thead>
-                <tr>
-                  <th>Status</th>
-                  <th>Größe</th>
-                  <th>Bedeutung</th>
-                </tr>
+                <tr><th>Status</th><th>Größe</th><th>Bedeutung</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><span class="status-dot status-success" aria-hidden="true"></span>Bereit</td>
-                  <td>&lt; 2,5 GB</td>
-                  <td>Alles OK - schnelle Konvertierung</td>
-                </tr>
-                <tr>
-                  <td><span class="status-dot status-info" aria-hidden="true"></span>Größere Playlist</td>
-                  <td>ab 2,5 GB</td>
-                  <td>Größere Playlist - längere Wartezeit</td>
-                </tr>
-                <tr>
-                  <td><span class="status-dot status-warning" aria-hidden="true"></span>Sehr große Playlist</td>
-                  <td>ab 4 GB</td>
-                  <td>Sehr große Playlist - lange Wartezeit</td>
-                </tr>
-                <tr>
-                  <td><span class="status-dot status-danger" aria-hidden="true"></span>Zu groß</td>
-                  <td>&gt; 5 GB</td>
-                  <td>Zu groß - bitte Dateien entfernen</td>
-                </tr>
+                <tr><td><span class="status-dot status-success" aria-hidden="true"></span>Playlist bereit!</td><td>&lt; 2,5 GB</td><td>Alles in Ordnung</td></tr>
+                <tr><td><span class="status-dot status-info" aria-hidden="true"></span>Größere Playlist</td><td>ab 2,5 GB</td><td>Upload und Konvertierung dauern länger</td></tr>
+                <tr><td><span class="status-dot status-warning" aria-hidden="true"></span>Sehr große Playlist</td><td>ab 4 GB</td><td>Bitte etwas Geduld</td></tr>
+                <tr><td><span class="status-dot status-danger" aria-hidden="true"></span>Playlist zu groß!</td><td>&gt; 5 GB</td><td>Dateien entfernen</td></tr>
+                <tr><td><span class="status-dot status-danger" aria-hidden="true"></span>Datei zu groß</td><td>Datei &gt; 500 MB</td><td>Markierte Datei entfernen oder vorher kleiner umwandeln</td></tr>
               </tbody>
             </table>
             <div class="guide-tip">
               <div class="guide-tip-title">Wichtig</div>
-              <div class="guide-tip-text">Bei roter Warnung ist der Konvertieren-Button deaktiviert. Entferne Dateien, um unter das Limit zu kommen.</div>
+              <div class="guide-tip-text">Bei roter Warnung ist „Track(s) konvertieren“ gesperrt. Zu große Dateien sind in der Liste mit „Zu groß (max. 500 MB)“ markiert.</div>
             </div>
           `
         },
         {
           title: 'Format und Qualität wählen',
           content: `
-            <p><strong>Verfügbare Formate:</strong></p>
+            <p><strong>Voreinstellung:</strong> „Sprache“ (MP3, 64 kbps, Mono), „Musik“ (MP3, 192 kbps, Stereo) oder „Archiv“ (MP3, 320 kbps, Stereo) setzt alles mit einem Klick.</p>
             <table class="format-table">
               <thead>
-                <tr>
-                  <th>Format</th>
-                  <th>Codec</th>
-                  <th>Empfohlen für</th>
-                </tr>
+                <tr><th>Format</th><th>Codec</th><th>Empfohlen für</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>WebM</code></td>
-                  <td>Opus</td>
-                  <td>Web, moderne Player</td>
-                </tr>
-                <tr>
-                  <td><code>MP3</code></td>
-                  <td>LAME</td>
-                  <td>Alle Geräte (universell)</td>
-                </tr>
-                <tr>
-                  <td><code>OGG</code></td>
-                  <td>Vorbis</td>
-                  <td>Linux, Open-Source</td>
-                </tr>
+                <tr><td><code>MP3</code></td><td>LAME</td><td>Alle Geräte (Standard); nur MP3 trägt ein Cover</td></tr>
+                <tr><td><code>WebM</code></td><td>Opus</td><td>Web, moderne Player; höchstens 256 kbps</td></tr>
+                <tr><td><code>OGG</code></td><td>Vorbis</td><td>Linux, Open Source</td></tr>
               </tbody>
             </table>
-            <p class="guide-subhead"><strong>Bitrate (Qualität):</strong></p>
+            <p class="guide-subhead"><strong>Audioqualität (Bitrate):</strong></p>
             <table class="format-table">
               <thead>
-                <tr>
-                  <th>Bitrate</th>
-                  <th>Qualität</th>
-                  <th>Empfohlen für</th>
-                </tr>
+                <tr><th>Bitrate</th><th>Qualität</th><th>Empfohlen für</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>64 kbps</code></td>
-                  <td>Niedrig</td>
-                  <td>Sprache, Podcasts</td>
-                </tr>
-                <tr>
-                  <td><code>128 kbps</code></td>
-                  <td>Standard</td>
-                  <td>Allgemeine Nutzung</td>
-                </tr>
-                <tr>
-                  <td><code>192 kbps</code></td>
-                  <td>Gut</td>
-                  <td>Musik-Streaming</td>
-                </tr>
-                <tr>
-                  <td><code>256 kbps</code></td>
-                  <td>Hoch</td>
-                  <td>Hochwertige Musik</td>
-                </tr>
-                <tr>
-                  <td><code>320 kbps</code></td>
-                  <td>Maximum</td>
-                  <td>Audiophile Qualität</td>
-                </tr>
+                <tr><td><code>64 kbps</code></td><td>Niedrig</td><td>Sprache, Podcasts</td></tr>
+                <tr><td><code>128 kbps</code></td><td>Standard</td><td>Allgemeine Nutzung</td></tr>
+                <tr><td><code>192 kbps</code></td><td>Hoch</td><td>Musik (Standard)</td></tr>
+                <tr><td><code>256 kbps</code></td><td>Sehr hoch</td><td>Hochwertige Musik</td></tr>
+                <tr><td><code>320 kbps</code></td><td>Maximum</td><td>Höchste MP3-Qualität</td></tr>
               </tbody>
             </table>
+            <p>Das Häkchen <strong>„Mono“</strong> mischt die Ausgabe auf einen Kanal, sinnvoll bei Sprache.</p>
             <div class="guide-tip">
               <div class="guide-tip-title">Tipp</div>
-              <div class="guide-tip-text">Für die meisten Anwendungsfälle ist 128-192 kbps eine gute Wahl. Höhere Bitraten lohnen sich nur bei hochwertigen Quell-Dateien.</div>
+              <div class="guide-tip-text">Die fertige Datei ist nie größer als gewählt. Sind alle Tracks schon MP3 mit höchstens der gewählten Bitrate, werden sie ohne Neukodierung übernommen.</div>
+            </div>
+          `
+        },
+        {
+          title: 'Übergänge und Bearbeitung',
+          content: `
+            <div class="guide-options">
+              <div class="guide-option">
+                <div class="guide-option-title">Zwischen den Tracks</div>
+                <div class="guide-option-text">„Direkt“ (ohne Pause), „Pause“ (Stille dazwischen) oder „Crossfade“ (Überblendung), jeweils mit einer Dauer von 0,5 bis 10 Sekunden.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Lautstärke der Tracks angleichen</div>
+                <div class="guide-option-text">Bringt jeden Track auf −16 LUFS, damit leise und laute Tracks gleich laut klingen.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Stille am Anfang und Ende entfernen</div>
+                <div class="guide-option-text">Schneidet stille Stellen am Rand jedes Tracks ab, z. B. vor dem Intro.</div>
+              </div>
+            </div>
+            <div class="guide-tip">
+              <div class="guide-tip-title">Hinweis</div>
+              <div class="guide-tip-text">Übergänge, Angleichung und Zuschnitt brauchen eine Neukodierung; die Konvertierung dauert dadurch etwas länger.</div>
+            </div>
+          `
+        },
+        {
+          title: 'Dateiname, Tags und Cover',
+          content: `
+            <p>Klappen Sie <strong>„Dateiname und Tags (optional)“</strong> auf:</p>
+            <div class="guide-options">
+              <div class="guide-option">
+                <div class="guide-option-title">Dateiname</div>
+                <div class="guide-option-text">Name ohne Endung; „Download als: …“ zeigt das Ergebnis. Ohne Eingabe heißt die Datei „playlist“.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Titel, Künstler, Album</div>
+                <div class="guide-option-text">Werden in die fertige Datei geschrieben (MP3, WebM und OGG).</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Cover</div>
+                <div class="guide-option-text">JPEG oder PNG bis 5 MB über „Bild wählen“; wird nur bei MP3 eingebettet.</div>
+              </div>
+            </div>
+            <div class="guide-tip">
+              <div class="guide-tip-title">Hinweis</div>
+              <div class="guide-tip-text">Ab zwei Tracks enthält die fertige Datei Kapitel mit den Tracknamen. Dateiname, Tags und Cover gelten nur für die aktuelle Playlist.</div>
             </div>
           `
         },
@@ -345,307 +354,310 @@
           title: 'Konvertierung starten',
           content: `
             <ol class="steps-list">
-              <li>Überprüfe deine Playlist und Einstellungen</li>
-              <li>Klicke auf den Button <strong>"X Track(s) konvertieren"</strong></li>
-              <li>Die Konvertierung startet automatisch</li>
+              <li>Prüfen Sie Playlist und Einstellungen.</li>
+              <li>Klicken Sie auf <strong>„… Track(s) konvertieren“</strong>.</li>
+              <li>Lassen Sie den Tab geöffnet, bis die Konvertierung abgeschlossen ist.</li>
             </ol>
-            <p><strong>Was passiert während der Konvertierung:</strong></p>
+            <p><strong>Was dabei passiert:</strong></p>
             <div class="guide-options">
               <div class="guide-option">
-                <div class="guide-option-title">Upload (0-30%)</div>
-                <div class="guide-option-text">Deine Dateien werden hochgeladen. Du siehst die Upload-Geschwindigkeit und geschätzte Restzeit.</div>
+                <div class="guide-option-title">Upload (0–30 %)</div>
+                <div class="guide-option-text">Ihre Dateien werden nacheinander hochgeladen. Sie sehen Upload-Geschwindigkeit und geschätzte Restzeit.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Konvertierung (30-100%)</div>
-                <div class="guide-option-text">Der Server fügt deine Dateien zusammen. Der Fortschrittsbalken bewegt sich gleichmäßig.</div>
+                <div class="guide-option-title">Konvertierung (30–100 %)</div>
+                <div class="guide-option-text">Der Server fügt die Tracks zusammen. Ist er ausgelastet, steht dort „In der Warteschlange – Position …“.</div>
               </div>
             </div>
             <div class="guide-tip">
-              <div class="guide-tip-title">Abbrechen</div>
-              <div class="guide-tip-text">Du kannst jederzeit auf "Abbrechen" klicken, um den Vorgang zu stoppen und zum Ausgangszustand zurückzukehren.</div>
+              <div class="guide-tip-title">Abbrechen und Fortsetzen</div>
+              <div class="guide-tip-text">„Abbrechen“ stoppt den Vorgang und löscht die hochgeladenen Dateien sofort; Ihre Playlist bleibt erhalten. Bricht die Verbindung beim Upload ab, versucht die App es erneut; danach setzt „Upload fortsetzen“ dort fort, wo er unterbrochen wurde.</div>
             </div>
           `
         },
         {
-          title: 'Datei herunterladen',
+          title: 'Herunterladen und weiterverwenden',
           content: `
-            <p>Nach erfolgreicher Konvertierung:</p>
-            <ol class="steps-list">
-              <li>Ein <strong>grüner Erfolgs-Hinweis</strong> erscheint</li>
-              <li>Die <strong>Dateigröße</strong> der konvertierten Datei wird angezeigt</li>
-              <li>Klicke auf <strong>"Download"</strong></li>
-            </ol>
+            <p>Nach <strong>„Konvertierung abgeschlossen!“</strong> mit Dateigröße:</p>
             <div class="guide-options">
               <div class="guide-option">
-                <div class="guide-option-title">Moderne Browser (Chrome, Edge)</div>
-                <div class="guide-option-text">Es öffnet sich ein "Speichern unter"-Dialog, in dem du den Speicherort wählen kannst.</div>
+                <div class="guide-option-title">Herunterladen</div>
+                <div class="guide-option-text">Klicken Sie auf „„Name“ herunterladen“. In Chrome und Edge öffnet sich ein „Speichern unter“-Dialog, in anderen Browsern landet die Datei im Download-Ordner.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Andere Browser</div>
-                <div class="guide-option-text">Die Datei wird direkt in deinen Download-Ordner heruntergeladen.</div>
+                <div class="guide-option-title">Tracklist</div>
+                <div class="guide-option-text">Ab zwei Tracks speichern Sie die Titelliste als Text, CUE-Sheet, M3U, PLS oder JSON.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Weitergeben</div>
+                <div class="guide-option-text">„An Ultimativen Musikplayer weitergeben“ oder „Im Audio-Normalisierer öffnen“ übergibt die Datei direkt im Browser.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Playlist als Bild</div>
+                <div class="guide-option-text">Erstellt ein Bild der Titelliste zum Teilen, z. B. für Instagram, nur in Ihrem Browser.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Neue Konvertierung</div>
+                <div class="guide-option-text">„Neue Konvertierung starten“ leert die Playlist für den nächsten Durchgang.</div>
               </div>
             </div>
             <div class="guide-tip">
               <div class="guide-tip-title">Hinweis</div>
-              <div class="guide-tip-text">Nach dem Download wird die Datei automatisch vom Server gelöscht. Deine Daten bleiben privat.</div>
+              <div class="guide-tip-text">Nach dem ersten Download wird die Datei auf dem Server gelöscht. Die App behält sie bis zum Schließen der Seite, sodass ein weiterer Download oder die Weitergabe noch funktioniert (bei Dateien über 1 GB nur in Chrome und Edge). Sonst werden Ihre Dateien eine Stunde nach der letzten Aktivität gelöscht.</div>
             </div>
           `
         },
         {
-          title: 'Einstellungen anpassen',
+          title: 'Gespeicherte Einstellungen',
           content: `
-            <p>Oben rechts findest du zwei Buttons für deine persönlichen Einstellungen:</p>
-            <div class="guide-options">
-              <div class="guide-option">
-                <div class="guide-option-title">Theme wechseln (☀/🌙)</div>
-                <div class="guide-option-text">Klicke auf das Sonnen- oder Mond-Symbol, um zwischen hellem und dunklem Modus zu wechseln. Deine Präferenz wird automatisch gespeichert.</div>
-              </div>
-              <div class="guide-option">
-                <div class="guide-option-title">Sprache wechseln (DE/EN)</div>
-                <div class="guide-option-text">Klicke auf den Sprach-Button, um zwischen Deutsch und Englisch zu wechseln. Auch diese Einstellung wird gespeichert.</div>
-              </div>
-            </div>
+            <p>Format, Bitrate, Mono, Übergang, Lautstärke-Angleichung und Stille-Entfernung merkt sich die App in Ihrem Browser; beim nächsten Besuch sind sie wieder eingestellt. Sprache und Hell/Dunkel wählen Sie in der Navigation der Website.</p>
             <div class="guide-tip">
               <div class="guide-tip-title">Tipp</div>
-              <div class="guide-tip-text">Alle deine Einstellungen (Theme, Sprache, Format, Bitrate) werden im Browser gespeichert und sind beim nächsten Besuch automatisch wiederhergestellt.</div>
+              <div class="guide-tip-text">Die Playlist selbst, Zuschnitte, Dateiname, Tags und Cover werden nicht gespeichert.</div>
             </div>
           `
         }
       ],
       en: [
         {
-          title: 'Start the App',
+          title: 'Open the converter',
           content: `
-            <p>Open the application in your browser. You'll land on the <strong>Landing Page</strong>, which gives you an overview of all features. Click the <strong>"Start App"</strong> or <strong>"Try it now"</strong> button to go to the converter application.</p>
+            <p>The start page explains what the Playlist Converter can do. <strong>“Get Started”</strong> or the <strong>“Converter”</strong> tab opens the tool. The drop area with the playlist is on the left, the settings are on the right.</p>
             <div class="guide-tip">
               <div class="guide-tip-title">Tip</div>
-              <div class="guide-tip-text">The app works best in modern browsers like Chrome, Firefox, Edge, or Safari.</div>
+              <div class="guide-tip-text">The converter runs in current browsers such as Chrome, Firefox, Edge and Safari, also on tablets and smartphones.</div>
             </div>
           `
         },
         {
-          title: 'Upload Audio Files',
+          title: 'Add audio files',
           content: `
-            <p>There are two ways to add files:</p>
+            <p>There are several ways:</p>
             <div class="guide-options">
               <div class="guide-option">
-                <div class="guide-option-title">Option A: Drag & Drop (recommended)</div>
-                <div class="guide-option-text">Open your computer's file explorer, select the desired audio files, and drag them directly into the marked upload area.</div>
+                <div class="guide-option-title">Select files</div>
+                <div class="guide-option-text">Click “Select files” and pick one or more audio files.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Option B: File Selection</div>
-                <div class="guide-option-text">Click the "Select Files" button, navigate to your audio files, and select one or more files.</div>
+                <div class="guide-option-title">Select folder</div>
+                <div class="guide-option-text">Takes all audio files of a folder including subfolders, e.g. a whole album. Other files such as images are skipped.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Drag and drop</div>
+                <div class="guide-option-text">Drag files or folders onto the “Drop audio files here” area or anywhere onto the app.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Paste</div>
+                <div class="guide-option-text">Paste copied files with Ctrl+V (Mac: ⌘+V).</div>
               </div>
             </div>
-            <p><strong>Supported Formats:</strong> MP3 (.mp3), WAV (.wav), FLAC (.flac), M4A/AAC (.m4a, .aac), OGG (.ogg), OPUS (.opus)</p>
-            <p><strong>Limits:</strong> Max. 500 MB per file, max. 5 GB total size, any number of files</p>
+            <p><strong>Supported formats:</strong> MP3 (.mp3), WAV (.wav), FLAC (.flac), M4A/AAC (.m4a, .aac), OGG (.ogg), OPUS (.opus). You can mix them freely.</p>
+            <p><strong>Limits:</strong> at most 500 MB per file and 5 GB per playlist, any number of files.</p>
             <div class="guide-tip">
               <div class="guide-tip-title">Note</div>
-              <div class="guide-tip-text">After uploading, a confirmation will appear: "X files added"</div>
+              <div class="guide-tip-text">New files are added at the end of the playlist; a message confirms “… files added”. Nothing is uploaded until you convert. From the Audio Normalizer you can take over files directly via “Forward to”.</div>
             </div>
           `
         },
         {
-          title: 'Manage the Playlist',
+          title: 'Edit the playlist',
           content: `
-            <p>After uploading, you'll see your files in a list:</p>
+            <p>The tracks are joined in exactly the order of the playlist.</p>
             <div class="guide-options">
               <div class="guide-option">
-                <div class="guide-option-title">Change Order</div>
-                <div class="guide-option-text">Click on a track and hold the mouse button. Drag the track to the desired position and release.</div>
+                <div class="guide-option-title">Change the order</div>
+                <div class="guide-option-text">Drag a track with the mouse to the desired position, use the “Move up”/“Move down” arrows in the row, or press Alt+↑/↓.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Audio Preview</div>
-                <div class="guide-option-text">Click the Play button (▶) next to a track. The music will play in the browser and a progress bar shows the current position.</div>
+                <div class="guide-option-title">Sort</div>
+                <div class="guide-option-text">With two or more tracks, “Sort” orders the list by A–Z or by the track number in the file name, reverses it or shuffles it.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Remove Files</div>
-                <div class="guide-option-text">Single file: Click the X next to the track. All files: Click "Remove All".</div>
+                <div class="guide-option-title">Listen</div>
+                <div class="guide-option-text">The play button in the row starts the preview. The player bar at the bottom skips to the previous or next track; its volume only affects the preview.</div>
               </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Trim</div>
+                <div class="guide-option-text">“Trim” sets start and end as minutes:seconds, e.g. 0:15 or 3:02.5. “Use whole track” removes the trim.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Remove</div>
+                <div class="guide-option-text">Single file: the X at the end of the row. All files: “Remove all”.</div>
+              </div>
+            </div>
+            <div class="guide-tip">
+              <div class="guide-tip-title">Note</div>
+              <div class="guide-tip-text">Above the list you see the number of tracks, total size and total duration. “Duplicate” marks a file that is already in the list with the same name and size.</div>
             </div>
           `
         },
         {
-          title: 'Understanding Size Warnings',
+          title: 'Understand size warnings',
           content: `
-            <p>The app automatically shows warnings based on the total size of your files:</p>
+            <p>Below the settings, the app shows whether your playlist fits the limits:</p>
             <table class="warning-table">
               <thead>
-                <tr>
-                  <th>Status</th>
-                  <th>Size</th>
-                  <th>Meaning</th>
-                </tr>
+                <tr><th>Status</th><th>Size</th><th>Meaning</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><span class="status-dot status-success" aria-hidden="true"></span>Ready</td>
-                  <td>&lt; 2.5 GB</td>
-                  <td>All OK - fast conversion</td>
-                </tr>
-                <tr>
-                  <td><span class="status-dot status-info" aria-hidden="true"></span>Larger playlist</td>
-                  <td>from 2.5 GB</td>
-                  <td>Larger playlist - longer wait</td>
-                </tr>
-                <tr>
-                  <td><span class="status-dot status-warning" aria-hidden="true"></span>Very large playlist</td>
-                  <td>from 4 GB</td>
-                  <td>Very large playlist - long wait</td>
-                </tr>
-                <tr>
-                  <td><span class="status-dot status-danger" aria-hidden="true"></span>Too large</td>
-                  <td>&gt; 5 GB</td>
-                  <td>Too large - please remove files</td>
-                </tr>
+                <tr><td><span class="status-dot status-success" aria-hidden="true"></span>Playlist ready!</td><td>&lt; 2.5 GB</td><td>All fine</td></tr>
+                <tr><td><span class="status-dot status-info" aria-hidden="true"></span>Larger playlist</td><td>from 2.5 GB</td><td>Upload and conversion take longer</td></tr>
+                <tr><td><span class="status-dot status-warning" aria-hidden="true"></span>Very large playlist</td><td>from 4 GB</td><td>Please be patient</td></tr>
+                <tr><td><span class="status-dot status-danger" aria-hidden="true"></span>Playlist too large!</td><td>&gt; 5 GB</td><td>Remove files</td></tr>
+                <tr><td><span class="status-dot status-danger" aria-hidden="true"></span>File too large</td><td>file &gt; 500 MB</td><td>Remove the marked file or convert it to a smaller format first</td></tr>
               </tbody>
             </table>
             <div class="guide-tip">
               <div class="guide-tip-title">Important</div>
-              <div class="guide-tip-text">When the warning is red, the Convert button is disabled. Remove files to get under the limit.</div>
+              <div class="guide-tip-text">With a red warning, “Convert track(s)” is disabled. Files that are too large are marked “Too large (max. 500 MB)” in the list.</div>
             </div>
           `
         },
         {
-          title: 'Choose Format and Quality',
+          title: 'Choose format and quality',
           content: `
-            <p><strong>Available Formats:</strong></p>
+            <p><strong>Preset:</strong> “Speech” (MP3, 64 kbps, mono), “Music” (MP3, 192 kbps, stereo) or “Archive” (MP3, 320 kbps, stereo) sets everything in one click.</p>
             <table class="format-table">
               <thead>
-                <tr>
-                  <th>Format</th>
-                  <th>Codec</th>
-                  <th>Recommended for</th>
-                </tr>
+                <tr><th>Format</th><th>Codec</th><th>Recommended for</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>WebM</code></td>
-                  <td>Opus</td>
-                  <td>Web, modern players</td>
-                </tr>
-                <tr>
-                  <td><code>MP3</code></td>
-                  <td>LAME</td>
-                  <td>All devices (universal)</td>
-                </tr>
-                <tr>
-                  <td><code>OGG</code></td>
-                  <td>Vorbis</td>
-                  <td>Linux, Open-Source</td>
-                </tr>
+                <tr><td><code>MP3</code></td><td>LAME</td><td>All devices (default); only MP3 carries a cover</td></tr>
+                <tr><td><code>WebM</code></td><td>Opus</td><td>Web, modern players; at most 256 kbps</td></tr>
+                <tr><td><code>OGG</code></td><td>Vorbis</td><td>Linux, open source</td></tr>
               </tbody>
             </table>
-            <p class="guide-subhead"><strong>Bitrate (Quality):</strong></p>
+            <p class="guide-subhead"><strong>Audio quality (bitrate):</strong></p>
             <table class="format-table">
               <thead>
-                <tr>
-                  <th>Bitrate</th>
-                  <th>Quality</th>
-                  <th>Recommended for</th>
-                </tr>
+                <tr><th>Bitrate</th><th>Quality</th><th>Recommended for</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>64 kbps</code></td>
-                  <td>Low</td>
-                  <td>Speech, podcasts</td>
-                </tr>
-                <tr>
-                  <td><code>128 kbps</code></td>
-                  <td>Standard</td>
-                  <td>General use</td>
-                </tr>
-                <tr>
-                  <td><code>192 kbps</code></td>
-                  <td>Good</td>
-                  <td>Music streaming</td>
-                </tr>
-                <tr>
-                  <td><code>256 kbps</code></td>
-                  <td>High</td>
-                  <td>High-quality music</td>
-                </tr>
-                <tr>
-                  <td><code>320 kbps</code></td>
-                  <td>Maximum</td>
-                  <td>Audiophile quality</td>
-                </tr>
+                <tr><td><code>64 kbps</code></td><td>Low</td><td>Speech, podcasts</td></tr>
+                <tr><td><code>128 kbps</code></td><td>Standard</td><td>General use</td></tr>
+                <tr><td><code>192 kbps</code></td><td>High</td><td>Music (default)</td></tr>
+                <tr><td><code>256 kbps</code></td><td>Very High</td><td>High-quality music</td></tr>
+                <tr><td><code>320 kbps</code></td><td>Maximum</td><td>Best MP3 quality</td></tr>
               </tbody>
             </table>
+            <p>The <strong>“Mono”</strong> checkbox mixes the output down to one channel, useful for speech.</p>
             <div class="guide-tip">
               <div class="guide-tip-title">Tip</div>
-              <div class="guide-tip-text">For most use cases, 128-192 kbps is a good choice. Higher bitrates are only worth it with high-quality source files.</div>
+              <div class="guide-tip-text">The finished file is never larger than selected. If all tracks are already MP3 at no more than the selected bitrate, they are taken over without re-encoding.</div>
             </div>
           `
         },
         {
-          title: 'Start Conversion',
+          title: 'Transitions and editing',
           content: `
-            <ol class="steps-list">
-              <li>Review your playlist and settings</li>
-              <li>Click the <strong>"Convert X Track(s)"</strong> button</li>
-              <li>The conversion starts automatically</li>
-            </ol>
-            <p><strong>What happens during conversion:</strong></p>
             <div class="guide-options">
               <div class="guide-option">
-                <div class="guide-option-title">Upload (0-30%)</div>
-                <div class="guide-option-text">Your files are being uploaded. You'll see the upload speed and estimated time remaining.</div>
+                <div class="guide-option-title">Between tracks</div>
+                <div class="guide-option-text">“Direct” (no pause), “Pause” (silence in between) or “Crossfade”, each with a duration of 0.5 to 10 seconds.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Conversion (30-100%)</div>
-                <div class="guide-option-text">The server merges your files. The progress bar moves smoothly.</div>
-              </div>
-            </div>
-            <div class="guide-tip">
-              <div class="guide-tip-title">Cancel</div>
-              <div class="guide-tip-text">You can click "Cancel" at any time to stop the process and return to the initial state.</div>
-            </div>
-          `
-        },
-        {
-          title: 'Download File',
-          content: `
-            <p>After successful conversion:</p>
-            <ol class="steps-list">
-              <li>A <strong>green success message</strong> appears</li>
-              <li>The <strong>file size</strong> of the converted file is displayed</li>
-              <li>Click <strong>"Download"</strong></li>
-            </ol>
-            <div class="guide-options">
-              <div class="guide-option">
-                <div class="guide-option-title">Modern Browsers (Chrome, Edge)</div>
-                <div class="guide-option-text">A "Save As" dialog opens where you can choose the save location.</div>
+                <div class="guide-option-title">Even out track loudness</div>
+                <div class="guide-option-text">Brings every track to −16 LUFS so quiet and loud tracks sound equally loud.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Other Browsers</div>
-                <div class="guide-option-text">The file is downloaded directly to your download folder.</div>
+                <div class="guide-option-title">Remove silence at start and end</div>
+                <div class="guide-option-text">Cuts silent parts at the edges of every track, e.g. before the intro.</div>
               </div>
             </div>
             <div class="guide-tip">
               <div class="guide-tip-title">Note</div>
-              <div class="guide-tip-text">After downloading, the file is automatically deleted from the server. Your data stays private.</div>
+              <div class="guide-tip-text">Transitions, loudness matching and trimming need re-encoding, so the conversion takes a little longer.</div>
             </div>
           `
         },
         {
-          title: 'Adjust Settings',
+          title: 'File name, tags and cover',
           content: `
-            <p>In the top right corner, you'll find two buttons for your personal settings:</p>
+            <p>Expand <strong>“File name and tags (optional)”</strong>:</p>
             <div class="guide-options">
               <div class="guide-option">
-                <div class="guide-option-title">Toggle Theme (☀/🌙)</div>
-                <div class="guide-option-text">Click the sun or moon icon to switch between light and dark mode. Your preference is automatically saved.</div>
+                <div class="guide-option-title">File name</div>
+                <div class="guide-option-text">Name without extension; “Downloads as: …” shows the result. Without input the file is called “playlist”.</div>
               </div>
               <div class="guide-option">
-                <div class="guide-option-title">Switch Language (DE/EN)</div>
-                <div class="guide-option-text">Click the language button to switch between German and English. This setting is also saved.</div>
+                <div class="guide-option-title">Title, artist, album</div>
+                <div class="guide-option-text">Written into the finished file (MP3, WebM and OGG).</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Cover</div>
+                <div class="guide-option-text">JPEG or PNG up to 5 MB via “Choose image”; embedded in MP3 only.</div>
               </div>
             </div>
             <div class="guide-tip">
+              <div class="guide-tip-title">Note</div>
+              <div class="guide-tip-text">With two or more tracks, the finished file contains chapters with the track names. File name, tags and cover only apply to the current playlist.</div>
+            </div>
+          `
+        },
+        {
+          title: 'Start the conversion',
+          content: `
+            <ol class="steps-list">
+              <li>Check your playlist and settings.</li>
+              <li>Click <strong>“Convert … track(s)”</strong>.</li>
+              <li>Keep the tab open until the conversion has finished.</li>
+            </ol>
+            <p><strong>What happens:</strong></p>
+            <div class="guide-options">
+              <div class="guide-option">
+                <div class="guide-option-title">Upload (0–30 %)</div>
+                <div class="guide-option-text">Your files are uploaded one after another. You see the upload speed and the estimated time remaining.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Conversion (30–100 %)</div>
+                <div class="guide-option-text">The server joins the tracks. If it is busy, “Waiting in queue – position …” appears.</div>
+              </div>
+            </div>
+            <div class="guide-tip">
+              <div class="guide-tip-title">Cancel and resume</div>
+              <div class="guide-tip-text">“Cancel” stops the process and deletes the uploaded files immediately; your playlist is kept. If the connection drops during upload, the app retries; after that, “Resume upload” continues where it stopped.</div>
+            </div>
+          `
+        },
+        {
+          title: 'Download and reuse',
+          content: `
+            <p>After <strong>“Conversion completed!”</strong> with the file size:</p>
+            <div class="guide-options">
+              <div class="guide-option">
+                <div class="guide-option-title">Download</div>
+                <div class="guide-option-text">Click “Download “name””. In Chrome and Edge a “Save as” dialog opens; in other browsers the file goes to your download folder.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Track list</div>
+                <div class="guide-option-text">With two or more tracks you can save the track list as text, CUE sheet, M3U, PLS or JSON.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Send on</div>
+                <div class="guide-option-text">“Send to Ultimate Music Player” or “Open in Audio Normalizer” hands over the file directly in the browser.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">Playlist as image</div>
+                <div class="guide-option-text">Creates an image of the track list to share, e.g. on Instagram, only in your browser.</div>
+              </div>
+              <div class="guide-option">
+                <div class="guide-option-title">New conversion</div>
+                <div class="guide-option-text">“Start new conversion” clears the playlist for the next run.</div>
+              </div>
+            </div>
+            <div class="guide-tip">
+              <div class="guide-tip-title">Note</div>
+              <div class="guide-tip-text">After the first download the file is deleted from the server. The app keeps it until you close the page, so another download or sending it on still works (for files over 1 GB only in Chrome and Edge). Otherwise your files are deleted one hour after the last activity.</div>
+            </div>
+          `
+        },
+        {
+          title: 'Saved settings',
+          content: `
+            <p>The app remembers format, bitrate, mono, transition, loudness matching and silence removal in your browser; they are set again on your next visit. Language and light/dark mode are chosen in the website navigation.</p>
+            <div class="guide-tip">
               <div class="guide-tip-title">Tip</div>
-              <div class="guide-tip-text">All your settings (theme, language, format, bitrate) are saved in the browser and automatically restored on your next visit.</div>
+              <div class="guide-tip-text">The playlist itself, trims, file name, tags and cover are not saved.</div>
             </div>
           `
         }

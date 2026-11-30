@@ -313,6 +313,8 @@ app.post('/api/convert', async (req, res) => {
     session.errorCode = null
     session.errorFile = null
     session.fileSize = null
+    // Start der Konvertierung zählt als Aktivität (B5)
+    session.updatedAt = Date.now()
 
     enqueueJob(session)
 

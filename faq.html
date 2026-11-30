@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Häufig gestellte Fragen zum Playlist Konverter - Audio-Dateien online zusammenfügen.">
-  <title>FAQ - Playlist Konverter</title>
+  <meta name="description" content="Häufig gestellte Fragen zum Wiedergabelisten-Konverter – Audio-Dateien online zusammenfügen.">
+  <title>FAQ – Wiedergabelisten-Konverter</title>
   <link rel="canonical" href="https://kodinitools.com/playlistkonverter/faq.html">
   <link rel="alternate" hreflang="de" href="https://kodinitools.com/playlistkonverter/faq.html">
   <link rel="alternate" hreflang="en" href="https://kodinitools.com/playlistkonverter/faq.html?lang=en">
@@ -47,10 +47,10 @@
   <!-- Seiteninhalt in #app: die Partial-Regeln (body > :not(#app)) treffen so nur Nav, Footer, Cookie-Banner -->
   <main id="app" class="landing">
   <!-- Page Navigation -->
-  <nav class="page-nav" aria-label="Wiedergabeliste Konverter">
+  <nav class="page-nav" aria-label="Wiedergabelisten-Konverter">
     <div class="nav-container converter-nav">
       <a href="./" class="converter-brand">
-        <span data-i18n="nav.logo">Wiedergabeliste Konverter</span>
+        <span data-i18n="nav.logo">Wiedergabelisten-Konverter</span>
       </a>
       <div class="nav-links">
         <a href="./app.html" class="nav-link" data-i18n="nav.converter">Konverter</a>
@@ -64,7 +64,7 @@
   <section class="faq-hero">
     <h1 class="faq-hero-title" data-i18n="faq.title">Häufig gestellte Fragen</h1>
     <p class="faq-hero-description" data-i18n="faq.description">
-      Hier findest du Antworten auf die häufigsten Fragen zum Playlist Konverter.
+      Hier finden Sie Antworten auf die häufigsten Fragen zum Wiedergabelisten-Konverter.
     </p>
   </section>
 
@@ -84,7 +84,7 @@
         <div class="cta-content">
           <h2 class="cta-title" data-i18n="cta.title">Bereit zum Starten?</h2>
           <p class="cta-description" data-i18n="cta.description">
-            Konvertiere jetzt deine Audio-Dateien - kostenlos und ohne Registrierung.
+            Fügen Sie jetzt Ihre Audio-Dateien zusammen – kostenlos und ohne Registrierung.
           </p>
           <a href="./app.html" class="btn btn-primary">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -105,14 +105,14 @@
     // Translations
     const translations = {
       de: {
-        'nav.logo': 'Wiedergabeliste Konverter',
+        'nav.logo': 'Wiedergabelisten-Konverter',
         'nav.converter': 'Konverter',
         'nav.faq': 'FAQ',
         'nav.guide': 'Anleitung',
         'faq.title': 'Häufig gestellte Fragen',
-        'faq.description': 'Hier findest du Antworten auf die häufigsten Fragen zum Playlist Konverter.',
+        'faq.description': 'Hier finden Sie Antworten auf die häufigsten Fragen zum Wiedergabelisten-Konverter.',
         'cta.title': 'Bereit zum Starten?',
-        'cta.description': 'Konvertiere jetzt deine Audio-Dateien - kostenlos und ohne Registrierung.',
+        'cta.description': 'Fügen Sie jetzt Ihre Audio-Dateien zusammen – kostenlos und ohne Registrierung.',
         'cta.button': 'Zur Anwendung'
       },
       en: {
@@ -132,98 +132,146 @@
     const faqData = {
       de: [
         {
-          q: 'Was macht dieser Konverter?',
-          a: 'Der Playlist Konverter kombiniert mehrere Audio-Dateien (z. B. MP3, WAV oder FLAC) zu einer einzigen Datei. Die Tracks werden in der von dir festgelegten Reihenfolge zusammengefügt. Du kannst zwischen verschiedenen Ausgabeformaten und Qualitätsstufen wählen.'
+          q: 'Was macht der Wiedergabelisten-Konverter?',
+          a: 'Der Wiedergabelisten-Konverter fügt mehrere Audiodateien (z. B. MP3, WAV oder FLAC) in der von Ihnen festgelegten Reihenfolge zu einer einzigen Datei zusammen – etwa ein Album, einen DJ-Mix oder eine Hörbuch-Sammlung. Sie wählen Ausgabeformat und Qualität und können Übergänge, Lautstärke-Angleichung, Zuschnitt, Tags und Cover festlegen.'
         },
         {
           q: 'Werden meine Dateien auf einen Server hochgeladen?',
-          a: 'Ja. Für die Konvertierung werden deine Dateien verschlüsselt per HTTPS auf unseren Server übertragen und dort zusammengefügt. Direkt nach dem Download – spätestens jedoch nach einer Stunde – werden sie automatisch und unwiderruflich gelöscht. Wir speichern sie nicht dauerhaft und geben sie nicht an Dritte weiter.'
+          a: 'Ja. Erst beim Klick auf „Track(s) konvertieren“ werden Ihre Dateien verschlüsselt per HTTPS auf unseren Server übertragen und dort zusammengefügt. Gelöscht werden sie direkt nach dem Download, bei „Abbrechen“ sofort, sonst automatisch eine Stunde nach der letzten Aktivität (letzter Upload oder Ende der Konvertierung). Wir speichern sie nicht dauerhaft und geben sie nicht an Dritte weiter. Vorschau, Tracklist und Playlist-Bild entstehen nur in Ihrem Browser.'
         },
         {
           q: 'Welche Eingabeformate werden unterstützt?',
-          a: 'Unterstützt werden MP3, WAV, FLAC, M4A/AAC, OGG (Vorbis) und OPUS. Du kannst die Formate in einer Playlist beliebig mischen.'
+          a: 'Unterstützt werden MP3, WAV, FLAC, M4A/AAC, OGG (Vorbis) und OPUS. Sie können die Formate in einer Playlist beliebig mischen, auch mit unterschiedlicher Abtastrate oder Mono und Stereo.'
         },
         {
           q: 'Welche Ausgabeformate sind verfügbar?',
-          a: 'Du kannst zwischen drei Ausgabeformaten wählen: WebM (kompakt, modern mit Opus-Codec), MP3 (universell kompatibel) und OGG (Open Source mit Vorbis-Codec). Jedes Format hat seine Vorteile je nach Verwendungszweck.'
+          a: 'Sie wählen zwischen MP3 (Standard, universell kompatibel), WebM mit Opus-Codec (kompakt und modern, höchstens 256 kbps) und OGG mit Vorbis-Codec (Open Source). Im Zweifel ist MP3 die richtige Wahl; nur MP3 kann ein Cover enthalten.'
         },
         {
           q: 'Was bedeuten die verschiedenen Bitraten?',
-          a: 'Die Bitrate bestimmt die Audioqualität und Dateigröße. Niedrig (64 kbps) eignet sich für Sprachaufnahmen, Standard (128 kbps) für normale Musik, Hoch (192 kbps) für bessere Qualität, Sehr hoch (256 kbps) für audiophile Ansprüche, und Maximum (320 kbps) für die beste verfügbare Qualität.'
+          a: 'Die Bitrate bestimmt Audioqualität und Dateigröße: Niedrig (64 kbps) für Sprache, Standard (128 kbps), Hoch (192 kbps) als guter Standard für Musik, Sehr hoch (256 kbps) und Maximum (320 kbps). Die fertige Datei ist nie größer als gewählt. Liegen alle Tracks bereits als MP3 mit höchstens der gewählten Bitrate vor, werden sie ohne Neukodierung übernommen – eine höhere Bitrate als die der Quelle würde die Qualität nicht verbessern.'
         },
         {
-          q: 'Wie viele Dateien kann ich gleichzeitig konvertieren?',
-          a: 'Die Anzahl ist nicht begrenzt – entscheidend ist die Gesamtgröße von maximal 5 GB (höchstens 500 MB pro Datei). Die Dateien werden in der Reihenfolge zusammengefügt, die du per Drag & Drop festlegst.'
+          q: 'Was machen die Voreinstellungen „Sprache“, „Musik“ und „Archiv“?',
+          a: 'Sie setzen Format, Bitrate und Kanäle mit einem Klick: „Sprache“ = MP3, 64 kbps, Mono (Podcasts, Hörbücher); „Musik“ = MP3, 192 kbps, Stereo; „Archiv“ = MP3, 320 kbps, Stereo. Mono können Sie auch einzeln über das Häkchen unter der Audioqualität wählen.'
         },
         {
-          q: 'Gibt es eine Größenbeschränkung?',
-          a: 'Eine Playlist darf insgesamt bis zu 5 GB groß sein. Die einzelnen Dateien werden nacheinander hochgeladen und auf dem Server zusammengefügt.'
+          q: 'Wie viele Dateien oder Tracks kann ich zusammenfügen?',
+          a: 'Die Anzahl ist nicht begrenzt – entscheidend ist die Größe: höchstens 500 MB pro Datei und 5 GB pro Playlist. Größere Dateien markiert die App gleich beim Hinzufügen mit „Zu groß (max. 500 MB)“; „Track(s) konvertieren“ ist dann gesperrt, bis Sie sie entfernen.'
         },
         {
-          q: 'Wie lange dauert die Konvertierung?',
-          a: 'Die Dauer hängt von der Anzahl und Größe deiner Dateien sowie deiner Upload-Geschwindigkeit ab. Zur eigentlichen Konvertierung auf dem Server kommt die Zeit für den Upload hinzu. Kleine Playlists sind in Sekunden fertig, größere können einige Minuten dauern.'
+          q: 'Wie füge ich Dateien hinzu?',
+          a: 'Über „Dateien auswählen“ oder „Ordner auswählen“ (ein ganzer Ordner samt Unterordnern), indem Sie Dateien auf die App ziehen, oder mit Strg+V (Mac: ⌘+V) aus der Zwischenablage. Neue Dateien kommen ans Ende der Playlist. Aus dem Audio-Normalizer können Sie Dateien direkt über „Weiterleiten an“ übernehmen.'
         },
         {
           q: 'Kann ich die Reihenfolge der Tracks ändern?',
-          a: 'Ja! Du kannst die Tracks per Drag & Drop in der Liste verschieben, bevor du die Konvertierung startest. Die Tracks werden dann in genau dieser Reihenfolge zusammengefügt.'
+          a: 'Ja. Ziehen Sie einen Track mit der Maus an die gewünschte Stelle, nutzen Sie die Pfeile „Nach oben“/„Nach unten“ in jeder Zeile (auch auf dem Handy) oder drücken Sie Alt+↑/↓ auf einer Zeile. Über „Sortieren“ ordnen Sie die ganze Liste nach A–Z oder Tracknummer, kehren sie um oder mischen sie. Die Tracks werden genau in dieser Reihenfolge zusammengefügt.'
+        },
+        {
+          q: 'Kann ich einen Track kürzen?',
+          a: 'Ja. Klicken Sie in der Zeile auf „Zuschneiden“ und tragen Sie Start und/oder Ende als Minuten:Sekunden ein, z. B. 0:15 oder 3:02,5. Ein leeres Feld steht für Anfang bzw. Ende. „Ganzen Track verwenden“ hebt den Zuschnitt auf. Ihre Originaldatei bleibt unverändert.'
+        },
+        {
+          q: 'Kann ich Pausen oder einen Crossfade zwischen den Tracks einfügen?',
+          a: 'Ja. Unter „Übergänge und Bearbeitung“ wählen Sie „Direkt“, „Pause“ oder „Crossfade“ und stellen die Dauer zwischen 0,5 und 10 Sekunden ein. Dort können Sie außerdem die Lautstärke der Tracks angleichen (−16 LUFS) und Stille am Anfang und Ende jedes Tracks entfernen lassen. Diese Bearbeitungen brauchen eine Neukodierung, die Konvertierung dauert dadurch etwas länger.'
+        },
+        {
+          q: 'Kann ich Dateinamen, Tags und ein Cover festlegen?',
+          a: 'Ja. Unter „Dateiname und Tags (optional)“ tragen Sie Dateiname, Titel, Künstler und Album ein. Ein Cover (JPEG oder PNG bis 5 MB) wird nur bei MP3 eingebettet. Ab zwei Tracks enthält die fertige Datei außerdem Kapitel mit den Tracknamen.'
+        },
+        {
+          q: 'Wie lange dauert die Konvertierung?',
+          a: 'Das hängt vor allem von Ihrer Upload-Geschwindigkeit ab, dazu von Größe und gewählter Bearbeitung. Der Balken läuft beim Hochladen bis 30 % und bei der Konvertierung von 30 bis 100 %. Ist der Server ausgelastet, erscheint „In der Warteschlange – Position …“. Lassen Sie den Tab geöffnet; die Seite fragt nach, bevor sie einen laufenden Vorgang beim Schließen abbricht.'
+        },
+        {
+          q: 'Der Upload wurde unterbrochen. Muss ich alles neu hochladen?',
+          a: 'Nein. Die App versucht es zunächst automatisch erneut. Klappt das nicht, erscheint „Upload fortsetzen“: Bereits übertragene Dateien bleiben eine Stunde auf dem Server, und nur die fehlenden werden noch hochgeladen.'
+        },
+        {
+          q: 'Kann ich die fertige Datei mehrmals herunterladen?',
+          a: 'Nach dem ersten vollständigen Download wird die Datei auf dem Server gelöscht. Die App behält sie aber bis zum Schließen der Seite, sodass ein weiterer Download oder die Weitergabe danach funktioniert (bei Dateien über 1 GB nur in Chrome und Edge). In Chrome und Edge öffnet sich ein „Speichern unter“-Dialog, in anderen Browsern landet die Datei im Download-Ordner.'
+        },
+        {
+          q: 'Was kann ich nach dem Konvertieren noch tun?',
+          a: 'Sie können eine Tracklist als Text, CUE-Sheet, M3U, PLS oder JSON speichern, die Datei an den Ultimativen Musikplayer oder den Audio-Normalizer weitergeben und ein Bild der Playlist (z. B. für Instagram) erstellen. „Neue Konvertierung starten“ leert die Playlist für den nächsten Durchgang.'
         },
         {
           q: 'Funktioniert der Konverter auf mobilen Geräten?',
-          a: 'Ja, der Konverter ist vollständig responsiv und funktioniert auf Smartphones und Tablets. Beachte jedoch, dass der Upload je nach Mobilfunk- oder WLAN-Verbindung länger dauern kann.'
-        },
-        {
-          q: 'Was ist der Unterschied zwischen den Formaten?',
-          a: 'WebM mit Opus-Codec bietet die beste Kompression bei hoher Qualität und ist ideal für moderne Anwendungen. MP3 ist das universellste Format und wird von praktisch allen Geräten unterstützt. OGG mit Vorbis ist ein Open-Source-Format mit guter Qualität, das besonders in Spielen und Linux-Umgebungen beliebt ist.'
+          a: 'Ja, die App funktioniert auf Smartphones und Tablets. Der Upload kann über Mobilfunk deutlich länger dauern; nutzen Sie bei großen Playlists WLAN. Safari spielt OGG und OPUS in der Vorschau meist nicht ab – zusammengefügt werden sie trotzdem, denn das erledigt der Server.'
         },
         {
           q: 'Muss ich mich registrieren?',
-          a: 'Nein, der Playlist Konverter ist komplett kostenlos und erfordert keine Registrierung. Du kannst sofort loslegen.'
+          a: 'Nein, der Wiedergabelisten-Konverter ist komplett kostenlos und erfordert keine Registrierung. Sie können sofort loslegen.'
         }
       ],
       en: [
         {
-          q: 'What does this converter do?',
-          a: 'The Playlist Converter combines multiple audio files (e.g. MP3, WAV or FLAC) into a single file. The tracks are merged in the order you specify. You can choose between different output formats and quality levels.'
+          q: 'What does the Playlist Converter do?',
+          a: 'The Playlist Converter joins several audio files (e.g. MP3, WAV or FLAC) in the order you set into one single file – for example an album, a DJ mix or an audiobook collection. You choose the output format and quality and can set transitions, loudness matching, trimming, tags and a cover.'
         },
         {
           q: 'Are my files uploaded to a server?',
-          a: 'Yes. For the conversion, your files are transferred to our server via encrypted HTTPS and merged there. Right after the download – at the latest after one hour – they are automatically and permanently deleted. We do not store them long-term or share them with third parties.'
+          a: 'Yes. Only when you click “Convert track(s)” are your files transferred to our server via encrypted HTTPS and joined there. They are deleted right after the download, immediately on “Cancel”, otherwise automatically one hour after the last activity (last upload or end of the conversion). We do not store them long-term or share them with third parties. Preview, track list and playlist image are created only in your browser.'
         },
         {
           q: 'Which input formats are supported?',
-          a: 'MP3, WAV, FLAC, M4A/AAC, OGG (Vorbis) and OPUS are supported. You can mix the formats freely in one playlist.'
+          a: 'MP3, WAV, FLAC, M4A/AAC, OGG (Vorbis) and OPUS are supported. You can mix the formats freely in one playlist, even with different sample rates or mono and stereo.'
         },
         {
           q: 'Which output formats are available?',
-          a: 'You can choose between three output formats: WebM (compact, modern with Opus codec), MP3 (universal compatibility), and OGG (open source with Vorbis codec). Each format has its advantages depending on your use case.'
+          a: 'You can choose MP3 (default, universally compatible), WebM with the Opus codec (compact and modern, at most 256 kbps) and OGG with the Vorbis codec (open source). If in doubt, MP3 is the right choice; only MP3 can contain a cover.'
         },
         {
           q: 'What do the different bitrates mean?',
-          a: 'The bitrate determines audio quality and file size. Low (64 kbps) is suitable for voice recordings, Standard (128 kbps) for normal music, High (192 kbps) for better quality, Very High (256 kbps) for audiophile demands, and Maximum (320 kbps) for the best available quality.'
+          a: 'The bitrate determines audio quality and file size: Low (64 kbps) for speech, Standard (128 kbps), High (192 kbps) as a good default for music, Very High (256 kbps) and Maximum (320 kbps). The finished file is never larger than selected. If all tracks are already MP3 at no more than the selected bitrate, they are taken over without re-encoding – a higher bitrate than the source would not improve quality.'
         },
         {
-          q: 'How many files can I convert at once?',
-          a: 'There is no limit on the number of files – what counts is the total size of up to 5 GB (at most 500 MB per file). The files will be merged in the order you set via drag & drop.'
+          q: 'What do the presets “Speech”, “Music” and “Archive” do?',
+          a: 'They set format, bitrate and channels in one click: “Speech” = MP3, 64 kbps, mono (podcasts, audiobooks); “Music” = MP3, 192 kbps, stereo; “Archive” = MP3, 320 kbps, stereo. You can also choose mono on its own with the checkbox below the audio quality.'
         },
         {
-          q: 'Is there a size limit?',
-          a: 'A playlist can be up to 5 GB in total. The individual files are uploaded one after another and merged on the server.'
+          q: 'How many files or tracks can I join?',
+          a: 'There is no limit on the number – what counts is the size: at most 500 MB per file and 5 GB per playlist. The app marks larger files right when you add them with “Too large (max. 500 MB)”; “Convert track(s)” stays disabled until you remove them.'
         },
         {
-          q: 'How long does the conversion take?',
-          a: 'The duration depends on the number and size of your files as well as your upload speed. In addition to the actual conversion on the server, there is the time needed to upload your files. Small playlists finish in seconds, larger ones may take a few minutes.'
+          q: 'How do I add files?',
+          a: 'Use “Select files” or “Select folder” (a whole folder including subfolders), drag files onto the app, or paste them from the clipboard with Ctrl+V (Mac: ⌘+V). New files are added at the end of the playlist. You can also take over files from the Audio Normalizer directly via “Forward to”.'
         },
         {
           q: 'Can I change the order of tracks?',
-          a: 'Yes! You can reorder tracks via drag & drop in the list before starting the conversion. The tracks will then be merged in exactly that order.'
+          a: 'Yes. Drag a track with the mouse to the desired position, use the “Move up”/“Move down” arrows in each row (also on phones), or press Alt+↑/↓ on a row. “Sort” orders the whole list by A–Z or track number, reverses it or shuffles it. The tracks are joined in exactly this order.'
+        },
+        {
+          q: 'Can I shorten a track?',
+          a: 'Yes. Click “Trim” in the row and enter start and/or end as minutes:seconds, e.g. 0:15 or 3:02.5. An empty field means the start or end of the track. “Use whole track” removes the trim. Your original file stays unchanged.'
+        },
+        {
+          q: 'Can I add pauses or a crossfade between tracks?',
+          a: 'Yes. Under “Transitions and editing” choose “Direct”, “Pause” or “Crossfade” and set the duration between 0.5 and 10 seconds. There you can also even out the loudness of the tracks (−16 LUFS) and remove silence at the start and end of each track. These edits need re-encoding, so the conversion takes a little longer.'
+        },
+        {
+          q: 'Can I set the file name, tags and a cover?',
+          a: 'Yes. Under “File name and tags (optional)” enter the file name, title, artist and album. A cover (JPEG or PNG up to 5 MB) is embedded in MP3 only. With two or more tracks, the finished file also contains chapters with the track names.'
+        },
+        {
+          q: 'How long does the conversion take?',
+          a: 'Mainly on your upload speed, plus size and the editing you chose. The bar runs up to 30 % while uploading and from 30 to 100 % during the conversion. If the server is busy, “Waiting in queue – position …” appears. Keep the tab open; the page asks before closing would cancel a running job.'
+        },
+        {
+          q: 'The upload was interrupted. Do I have to upload everything again?',
+          a: 'No. The app first retries automatically. If that fails, “Resume upload” appears: files already transferred stay on the server for one hour, and only the missing ones are uploaded.'
+        },
+        {
+          q: 'Can I download the finished file more than once?',
+          a: 'After the first complete download the file is deleted from the server. The app keeps it until you close the page, so another download or sending it on still works (for files over 1 GB only in Chrome and Edge). In Chrome and Edge a “Save as” dialog opens; in other browsers the file goes to your download folder.'
+        },
+        {
+          q: 'What else can I do after converting?',
+          a: 'You can save a track list as text, CUE sheet, M3U, PLS or JSON, send the file to the Ultimate Music Player or the Audio Normalizer, and create an image of the playlist (e.g. for Instagram). “Start new conversion” clears the playlist for the next run.'
         },
         {
           q: 'Does the converter work on mobile devices?',
-          a: 'Yes, the converter is fully responsive and works on smartphones and tablets. However, note that the upload may take longer depending on your mobile or Wi-Fi connection.'
-        },
-        {
-          q: 'What is the difference between the formats?',
-          a: 'WebM with Opus codec offers the best compression with high quality and is ideal for modern applications. MP3 is the most universal format and is supported by virtually all devices. OGG with Vorbis is an open-source format with good quality, particularly popular in games and Linux environments.'
+          a: 'Yes, the app works on smartphones and tablets. Uploading over mobile data can take much longer; use Wi-Fi for large playlists. Safari usually cannot play OGG and OPUS in the preview – they are still joined, because the server does that.'
         },
         {
           q: 'Do I need to register?',

@@ -28,7 +28,7 @@ describe('Werkzeugnavigation', () => {
     expect(nav).toContain('href="./" class="converter-brand"')
     // Kein eigenes Logo: das bringt die zentrale Navigation (nav.html) schon mit.
     expect(nav).not.toContain('<img')
-    expect(nav).toContain('<span data-i18n="nav.logo">Wiedergabeliste Konverter</span>')
+    expect(nav).toContain('<span data-i18n="nav.logo">Wiedergabelisten-Konverter</span>')
     for (const href of ['./app.html', './faq.html', './funktion.html']) {
       expect(nav).toContain(`href="${href}"`)
     }
@@ -56,14 +56,14 @@ describe('Werkzeugnavigation', () => {
     expect(nav).toMatch(/<span aria-current="page"[^>]*>\{\{ t\('nav\.converter'\) \}\}/)
   })
 
-  it('deutscher Name ist „Wiedergabeliste Konverter“, der englische bleibt', () => {
+  it('deutscher Name ist „Wiedergabelisten-Konverter“, der englische bleibt', () => {
     const de = JSON.parse(read('src/i18n/locales/de.json'))
     const en = JSON.parse(read('src/i18n/locales/en.json'))
-    expect(de.app.title).toBe('Wiedergabeliste Konverter')
+    expect(de.app.title).toBe('Wiedergabelisten-Konverter')
     expect(en.app.title).toBe('Playlist Converter')
     for (const file of ['index.html', 'faq.html', 'funktion.html']) {
       const source = read(file)
-      expect(source).toContain("'nav.logo': 'Wiedergabeliste Konverter'")
+      expect(source).toContain("'nav.logo': 'Wiedergabelisten-Konverter'")
       expect(source).toContain("'nav.logo': 'Playlist Converter'")
     }
   })

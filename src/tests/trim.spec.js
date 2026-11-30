@@ -58,6 +58,12 @@ describe('Zeitangaben', () => {
     expect(formatTrimTime(83.5)).toBe('1:23.5')
     expect(formatTrimTime(3723)).toBe('1:02:03')
   })
+
+  it('B9: Deutsch mit Komma, sonst Punkt', () => {
+    expect(formatTrimTime(182.5, ',')).toBe('3:02,5')
+    expect(formatTrimTime(182.5, '.')).toBe('3:02.5')
+    expect(formatTrimTime(182, ',')).toBe('3:02')
+  })
 })
 
 describe('Zuschnitt im Store', () => {
@@ -129,7 +135,7 @@ describe('Zuschneiden in der Trackliste', () => {
     await wrapper.get('[data-testid="trim-start"]').setValue('0:15')
     await wrapper.get('[data-testid="trim-end"]').setValue('1:30,5')
     expect(store.files[0]).toMatchObject({ trimStart: 15, trimEnd: 90.5 })
-    expect(wrapper.get('[data-testid="trim-badge"]').text()).toContain('0:15–1:30.5')
+    expect(wrapper.get('[data-testid="trim-badge"]').text()).toContain('0:15–1:30,5')
 
     // nur ein Editor gleichzeitig
     await wrapper.get('[data-trim-toggle="2"]').trigger('click')

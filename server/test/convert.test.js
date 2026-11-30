@@ -227,6 +227,39 @@ test(
 )
 
 test(
+  'B1: 320-kbps-MP3s bei 64 kbps werden neu kodiert, nicht kopiert',
+  { skip: !HAS_FFMPEG && 'ffmpeg fehlt' },
+  async (t) => {
+    const work = fs.mkdtempSync(path.join(os.tmpdir(), 'plk-br-'))
+    const srv = await startServer(path.join(work, 'temp'))
+    t.after(() => {
+      srv.stop()
+      fs.rmSync(work, { recursive: true, force: true })
+    })
+
+    const files = [0, 1].map((i) =>
+      makeTrack(work, `h${i}.mp3`, { ext: 'mp3', freq: 500 + i * 200, args: ['-b:a', '320k'] }),
+    )
+    const { sessionId, status } = await convertViaServer(srv.base, files, 'mp3', 64)
+    assert.equal(status.status, 'done', JSON.stringify(status))
+    const out = await download(srv.base, sessionId, path.join(work, 'out.mp3'))
+    const r = spawnSync('ffprobe', [
+      '-v',
+      'error',
+      '-select_streams',
+      'a:0',
+      '-show_entries',
+      'stream=bit_rate',
+      '-of',
+      'csv=p=0',
+      out,
+    ])
+    const kbps = parseInt(r.stdout.toString(), 10) / 1000
+    assert.ok(kbps <= 65, `Ausgabe ${kbps} kbps statt höchstens 64 kbps`)
+  },
+)
+
+test(
   'N1: FLAC, M4A, AAC, OGG und OPUS gemischt: vollständig und in Reihenfolge',
   { skip: !HAS_FFMPEG && 'ffmpeg fehlt' },
   async (t) => {
