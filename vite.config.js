@@ -5,6 +5,7 @@ import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 import { resolve } from 'node:path'
 import { PAGES } from './src/landing/pages'
 import { localizeHtml } from './src/utils/localizeHtml'
+import en from './src/i18n/locales/en.json'
 
 const root = import.meta.dirname
 
@@ -30,7 +31,13 @@ function localizedPages() {
         this.emitFile({
           type: 'asset',
           fileName: `${key}.en.html`,
-          source: localizeHtml(html, { lang: 'en', ...page.en, canonical: `${page.url}?lang=en` }),
+          source: localizeHtml(html, {
+            lang: 'en',
+            ...page.en,
+            canonical: `${page.url}?lang=en`,
+            // app.html hat die H1 erst nach dem Vue-Start; hier steht sie schon im Roh-HTML.
+            ...(key === 'app' ? { h1: en.app.title } : {}),
+          }),
         })
       }
     },

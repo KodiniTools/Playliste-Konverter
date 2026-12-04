@@ -12,7 +12,7 @@ export const PAGES: Record<PageKey, { url: string } & Record<Locale, LocaleMeta>
   index: {
     url: SITE_URL,
     de: {
-      title: 'MP3 zusammenfügen online – Wiedergabelisten-Konverter | KodiniTools',
+      title: 'MP3 zusammenfügen – Wiedergabelisten-Konverter | KodiniTools',
       description:
         'Mehrere MP3 zu einer Datei zusammenfügen, kostenlos online: MP3, WAV, FLAC, M4A, OGG und OPUS verbinden, Ausgabe als MP3, WebM oder OGG. Ohne Registrierung.',
     },
