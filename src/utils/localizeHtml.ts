@@ -12,6 +12,8 @@ export interface LocalizedHead {
   description: string
   /** Absolute kanonische URL dieser Sprachfassung. */
   canonical: string
+  /** Sichtbare H1 im leeren App-Container (nur app.html); Vue ersetzt sie beim Start. */
+  h1?: string
 }
 
 const ESCAPES: Record<string, string> = {
@@ -67,11 +69,22 @@ const metaTag = (name: string): RegExp =>
  * meta description und canonical. og:* und twitter:title/description werden angepasst,
  * wenn vorhanden. hreflang-Links und der Body bleiben unverändert.
  */
+const APP_H1 = /<div id="app"><h1>[^<]*<\/h1><\/div>/g
+
+/** Schreibt die H1 in den App-Container; ohne `h1` bleibt der Body unverändert. */
+function setAppH1(rest: string, h1: string | undefined): string {
+  if (h1 === undefined) return rest
+  if ((rest.match(APP_H1) ?? []).length !== 1) {
+    throw new Error('localizeHtml: <div id="app"><h1> kommt nicht genau 1× vor')
+  }
+  return rest.replace(APP_H1, () => `<div id="app"><h1>${escapeHtml(h1)}</h1></div>`)
+}
+
 export function localizeHtml(html: string, head: LocalizedHead): string {
   // Nur bis </head> bearbeiten: <title> in einem SVG im Body darf nicht getroffen werden.
   const headEnd = html.search(/<\/head>/i)
   if (headEnd < 0) throw new Error('localizeHtml: </head> fehlt')
-  const rest = html.slice(headEnd)
+  const rest = setAppH1(html.slice(headEnd), head.h1)
 
   let out = setTagAttr(html.slice(0, headEnd), /<html\b[^>]*>/, 'lang', head.lang, true, '<html>')
 
