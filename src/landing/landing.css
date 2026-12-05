@@ -11,6 +11,8 @@
 @import '../styles/foundation.css';
 @import '../styles/kodini-layout.css';
 @import '../styles/kodini-header.css';
+/* Warme Seitenfläche wie App und MP3 Konverter */
+@import '../design-system/kodini-warm-tokens.css';
 
 /* === Reset (die Landing-Seite lädt kein Tailwind-Preflight) === */
 *,

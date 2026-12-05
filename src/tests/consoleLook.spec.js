@@ -27,11 +27,13 @@ const vueSources = [
     .map((name) => readRelative(import.meta.url, `../components/${name}`)),
 ].join('\n')
 
-const pageDark = parseBlock(tokensCss, ':root', 'kodini-console-tokens.css')
+const warmCss = readRelative(import.meta.url, '../design-system/kodini-warm-tokens.css')
+const landingCss = readRelative(import.meta.url, '../landing/landing.css')
+const pageDark = parseBlock(warmCss, ':root', 'kodini-warm-tokens.css')
 const pageLight = parseBlock(
-  tokensCss,
+  warmCss,
   ".light-theme,\n:root[data-theme='light']",
-  'kodini-console-tokens.css',
+  'kodini-warm-tokens.css',
 )
 const consoleTokens = parseBlock(
   tokensCss,
@@ -59,13 +61,25 @@ function aaFailures(tokens, texts) {
 describe('Konsolen-Look (MP3 Konverter)', () => {
   it('wird nach dem Arbeitsbereich und vor den Tailwind-Utilities geladen', () => {
     const workspace = styleCss.indexOf("@import './styles/kodini-workspace.css';")
+    const warm = styleCss.indexOf("@import './design-system/kodini-warm-tokens.css';")
     const tokens = styleCss.indexOf("@import './design-system/kodini-console-tokens.css';")
     const rules = styleCss.indexOf("@import './styles/kodini-console.css';")
     const utilities = styleCss.indexOf("@import 'tailwindcss/utilities.css'")
     expect(workspace).toBeGreaterThanOrEqual(0)
-    expect([workspace, tokens, rules, utilities]).toEqual(
-      [workspace, tokens, rules, utilities].sort((a, b) => a - b),
+    expect(warm).toBeGreaterThan(workspace)
+    expect([workspace, warm, tokens, rules, utilities]).toEqual(
+      [workspace, warm, tokens, rules, utilities].sort((a, b) => a - b),
     )
+  })
+
+  it('FAQ und Anleitung laden die warme Fläche nach Grundlage und Header', () => {
+    const foundation = landingCss.indexOf("@import '../styles/foundation.css';")
+    const header = landingCss.indexOf("@import '../styles/kodini-header.css';")
+    const warm = landingCss.indexOf("@import '../design-system/kodini-warm-tokens.css';")
+    expect(foundation).toBeGreaterThanOrEqual(0)
+    expect(warm).toBeGreaterThan(header)
+    // Die Konsole gibt es nur in der App
+    expect(landingCss).not.toContain('kodini-console')
   })
 
   it.each([

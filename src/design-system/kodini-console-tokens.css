@@ -5,60 +5,11 @@
    und tokens-playlist-generator.css (Stand 69efb69, nur gelesen). Die Regeln
    stehen in src/styles/kodini-console.css und nutzen nur diese Variablen.
 
-   1. Seite: warme Fläche (hell) und Navy (dunkel) wie im MP3 Konverter statt
-      der blauen Etappe-1-Palette. Text, Rahmen und Links sind auf WCAG AA
-      geprüft (src/tests/consoleLook.spec.js).
+   Die Seitenfläche (warm/Navy) steht in kodini-warm-tokens.css.
    2. Konsole: bleibt in beiden Themes dunkel. Sie setzt die --ds-*-Tokens
       für ihren Inhalt neu, damit Tailwind-Klassen (bg-surface-1, text-ink …)
       darin automatisch dunkel rendern.
    ========================================================================== */
-
-/* === 1. Seite, dunkel === */
-:root {
-  --ds-surface-0: #0a1324;
-  --ds-surface-1: #111d33;
-  --ds-surface-2: #182741;
-  --ds-surface-3: #1f3050;
-  --ds-border: #2a3d5c;
-  --ds-border-strong: #6b84a3;
-  --ds-text: #f2eee2;
-  --ds-text-2: #b4bfcf;
-  --ds-text-3: #a3afc1;
-  --ds-hero-tint: #13223b;
-  --ds-panel-shadow: 0 12px 30px rgb(0 0 0 / 22%);
-
-  /* Titel zweifarbig wie Startseite (#125) und MP3 Konverter */
-  --ds-title-gold: #e6bc76;
-  --ds-title-blue: #48a0d8;
-
-  /* Unternavigation: aktive Seite Gold wie im MP3 Konverter */
-  --ds-subnav-active-bg: #2a2a2c;
-  --ds-subnav-active-border: #8c6a33;
-  --ds-subnav-active-text: #f2eee2;
-}
-
-/* === 1. Seite, hell === */
-.light-theme,
-:root[data-theme='light'] {
-  --ds-surface-0: #f6f5f1;
-  --ds-surface-1: #ffffff;
-  --ds-surface-2: #f0eee8;
-  --ds-surface-3: #e8e5dd;
-  --ds-border: #dcd8ce;
-  --ds-border-strong: #857f72;
-  --ds-text: #14213a;
-  --ds-text-2: #3f4a60;
-  --ds-text-3: #525d73;
-  --ds-hero-tint: #efe9dc;
-  --ds-panel-shadow: 0 12px 30px rgb(40 30 10 / 8%);
-
-  --ds-title-gold: #775115;
-  --ds-title-blue: #0058a0;
-
-  --ds-subnav-active-bg: #f3ead8;
-  --ds-subnav-active-border: #8f6320;
-  --ds-subnav-active-text: #14213a;
-}
 
 /* === 2. Konsole (theme-unabhängig dunkel) === */
 #app .converter-console,
