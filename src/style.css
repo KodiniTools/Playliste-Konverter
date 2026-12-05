@@ -20,6 +20,7 @@
 @import './styles/kodini-header.css';
 @import './styles/kodini-controls.css';
 @import './styles/kodini-workspace.css';
+@import './design-system/kodini-warm-tokens.css';
 @import './design-system/kodini-console-tokens.css';
 @import './styles/kodini-console.css';
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);

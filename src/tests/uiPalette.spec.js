@@ -13,10 +13,13 @@ import { contrastRatio, parseBlock, readRelative } from '../design-system/__test
 const baseCss = readRelative(import.meta.url, '../design-system/tokens-v2.css')
 const uiCss = readRelative(import.meta.url, '../design-system/kodini-ui-tokens.css')
 const foundationCss = readRelative(import.meta.url, '../styles/foundation.css')
+const warmCss = readRelative(import.meta.url, '../design-system/kodini-warm-tokens.css')
 
 const LIGHT_SELECTOR = ".light-theme,\n:root[data-theme='light']"
 const uiDark = parseBlock(uiCss, ':root', 'kodini-ui-tokens.css')
 const uiLight = parseBlock(uiCss, LIGHT_SELECTOR, 'kodini-ui-tokens.css')
+const warmDark = parseBlock(warmCss, ':root', 'kodini-warm-tokens.css')
+const warmLight = parseBlock(warmCss, LIGHT_SELECTOR, 'kodini-warm-tokens.css')
 const baseDark = parseBlock(baseCss, ':root', 'tokens-v2.css')
 const baseLightApp = parseBlock(baseCss, '.light-theme', 'tokens-v2.css')
 const baseLightSsi = parseBlock(baseCss, ":root[data-theme='light']", 'tokens-v2.css')
@@ -95,8 +98,10 @@ describe('Laufzeit-Palette (Etappe 1)', () => {
     expect(fileList).not.toMatch(/\btext-accent\b/)
   })
 
+  // App, FAQ und Anleitung laden danach die warme Fläche (kodini-warm-tokens.css),
+  // theme-color folgt ihr (consoleLook.spec.js). Die Palette hier bleibt für Akzent und Fokus.
   it.each(['app.html', 'faq.html', 'funktion.html'])(
-    '%s: theme-color entspricht der Seitenfläche der Palette',
+    '%s: theme-color entspricht der warmen Seitenfläche',
     (file) => {
       const html = readRelative(import.meta.url, `../../${file}`)
       const metaColor = (scheme) =>
@@ -105,8 +110,8 @@ describe('Laufzeit-Palette (Etappe 1)', () => {
             `<meta name="theme-color" content="(#[0-9a-f]{6})" media="\\(prefers-color-scheme: ${scheme}\\)"`,
           ),
         )?.[1]
-      expect(metaColor('dark')).toBe(uiDark['--ds-surface-0'])
-      expect(metaColor('light')).toBe(uiLight['--ds-surface-0'])
+      expect(metaColor('dark')).toBe(warmDark['--ds-surface-0'])
+      expect(metaColor('light')).toBe(warmLight['--ds-surface-0'])
     },
   )
 
