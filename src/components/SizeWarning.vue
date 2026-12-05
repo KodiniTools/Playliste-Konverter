@@ -88,6 +88,7 @@
   <section
     v-if="variant"
     :role="variant.role"
+    :data-size-state="variant.edgeClass === 'border-l-success' ? 'ok' : 'warning'"
     :class="['rounded-md border border-l-[3px] border-line bg-surface-1 p-4', variant.edgeClass]"
   >
     <div class="flex items-start gap-3">

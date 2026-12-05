@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Konsolen-Look des MP3 Konverters (nur App, geladen von src/style.css)
+   --------------------------------------------------------------------------
+   Vorbild: KodiniTools/MP3-Konverter, src/assets/styles/converter-console.css
+   und tokens-playlist-generator.css (Stand 69efb69, nur gelesen). Die Regeln
+   stehen in src/styles/kodini-console.css und nutzen nur diese Variablen.
+
+   1. Seite: warme Fläche (hell) und Navy (dunkel) wie im MP3 Konverter statt
+      der blauen Etappe-1-Palette. Text, Rahmen und Links sind auf WCAG AA
+      geprüft (src/tests/consoleLook.spec.js).
+   2. Konsole: bleibt in beiden Themes dunkel. Sie setzt die --ds-*-Tokens
+      für ihren Inhalt neu, damit Tailwind-Klassen (bg-surface-1, text-ink …)
+      darin automatisch dunkel rendern.
+   ========================================================================== */
+
+/* === 1. Seite, dunkel === */
+:root {
+  --ds-surface-0: #0a1324;
+  --ds-surface-1: #111d33;
+  --ds-surface-2: #182741;
+  --ds-surface-3: #1f3050;
+  --ds-border: #2a3d5c;
+  --ds-border-strong: #6b84a3;
+  --ds-text: #f2eee2;
+  --ds-text-2: #b4bfcf;
+  --ds-text-3: #a3afc1;
+  --ds-hero-tint: #13223b;
+  --ds-panel-shadow: 0 12px 30px rgb(0 0 0 / 22%);
+
+  /* Titel zweifarbig wie Startseite (#125) und MP3 Konverter */
+  --ds-title-gold: #e6bc76;
+  --ds-title-blue: #48a0d8;
+
+  /* Unternavigation: aktive Seite Gold wie im MP3 Konverter */
+  --ds-subnav-active-bg: #2a2a2c;
+  --ds-subnav-active-border: #8c6a33;
+  --ds-subnav-active-text: #f2eee2;
+}
+
+/* === 1. Seite, hell === */
+.light-theme,
+:root[data-theme='light'] {
+  --ds-surface-0: #f6f5f1;
+  --ds-surface-1: #ffffff;
+  --ds-surface-2: #f0eee8;
+  --ds-surface-3: #e8e5dd;
+  --ds-border: #dcd8ce;
+  --ds-border-strong: #857f72;
+  --ds-text: #14213a;
+  --ds-text-2: #3f4a60;
+  --ds-text-3: #525d73;
+  --ds-hero-tint: #efe9dc;
+  --ds-panel-shadow: 0 12px 30px rgb(40 30 10 / 8%);
+
+  --ds-title-gold: #775115;
+  --ds-title-blue: #0058a0;
+
+  --ds-subnav-active-bg: #f3ead8;
+  --ds-subnav-active-border: #8f6320;
+  --ds-subnav-active-text: #14213a;
+}
+
+/* === 2. Konsole (theme-unabhängig dunkel) === */
+#app .converter-console,
+#app .sticky-player {
+  --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --eq-console-flat: #1b1d22;
+  --eq-console-border: #3b4658;
+  --eq-console-gold: #e9c27c;
+  --eq-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
+  --eq-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --eq-console-btn-border: #7d838e;
+  --eq-console-btn-hover-border: #a37b3b;
+  --eq-console-shadow: 0 30px 60px -20px rgb(0 0 0 / 60%);
+  --eq-console-highlight: inset 0 1px 0 rgb(255 255 255 / 8%);
+  --eq-btn-highlight: inset 0 1px 0 rgb(255 255 255 / 10%);
+  --eq-screen-bg: linear-gradient(180deg, #3a3c42, #26282d);
+  --eq-screen-border: #4a4d55;
+  --eq-screen-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 2px 8px rgb(0 0 0 / 40%);
+  --eq-lcd-bg: #151a22;
+  --eq-lcd-border: #0c0f14;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 3.5%) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 3.5%) 0 1px, transparent 1px 25%);
+  --eq-knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b98232 62%, #e2b56a 100%);
+  --eq-knob-border: #7a5218;
+  --eq-knob-shadow: 0 3px 6px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 255 255 / 60%);
+  --eq-on-knob: #2a1a04;
+  --eq-rail-blue: #2f8ae8;
+  --eq-focus: #69dce8;
+
+  /* Tokens für den Inhalt der Konsole: dunkle Flächen, helle Schrift */
+  --ds-surface-0: #16181d;
+  --ds-surface-1: #1f2228;
+  --ds-surface-2: #282b32;
+  --ds-surface-3: #32363e;
+  --ds-border: #3b4658;
+  --ds-border-strong: #8a909b;
+  --ds-text: #eef1f5;
+  --ds-text-2: #b3bbc7;
+  --ds-text-3: #a3acb9;
+  --ds-accent: #e9c27c;
+  --ds-accent-hover: #f3d398;
+  --ds-accent-soft: rgb(233 194 124 / 14%);
+  --ds-on-accent: #2a1a04;
+  --ds-link: #69dce8;
+  --ds-success: #5fcf8a;
+  --ds-warning: #e3b341;
+  --ds-danger: #f08a8a;
+  --ds-info: #7cc4ff;
+  --ds-focus-ring: 0 0 0 2px #16181d, 0 0 0 4px #69dce8;
+  --ds-panel-shadow: none;
+  color-scheme: dark;
+}

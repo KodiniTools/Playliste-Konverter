@@ -1,9 +1,15 @@
 {
   "app": {
     "title": "Wiedergabelisten-Konverter",
-    "subtitle": "Mehrere Audio-Tracks zu einer Datei zusammenfügen – bis 5 GB"
+    "titleGold": "Wiedergabelisten-",
+    "titleBlue": "Konverter",
+    "input": "Eingang",
+    "upload": "Dateien hochladen",
+    "maxSize": "bis {size}",
+    "emptyPlaylist": "Noch keine Tracks. Ziehen Sie Audio-Dateien in das Feld oder wählen Sie Dateien aus."
   },
   "nav": {
+    "home": "Startseite",
     "converter": "Konverter",
     "guide": "Anleitung"
   },
