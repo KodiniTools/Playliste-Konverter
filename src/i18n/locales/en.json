@@ -1,9 +1,15 @@
 {
   "app": {
     "title": "Playlist Converter",
-    "subtitle": "Merge multiple audio tracks into one file – up to 5 GB"
+    "titleGold": "Playlist ",
+    "titleBlue": "Converter",
+    "input": "Input",
+    "upload": "Upload files",
+    "maxSize": "up to {size}",
+    "emptyPlaylist": "No tracks yet. Drop audio files into the field or choose files."
   },
   "nav": {
+    "home": "Home",
     "converter": "Converter",
     "guide": "Guide"
   },

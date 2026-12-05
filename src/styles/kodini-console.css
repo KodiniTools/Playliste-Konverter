@@ -1,0 +1,364 @@
+/* ==========================================================================
+   Playlist Konverter · Konsolen-Look des MP3 Konverters (App)
+   --------------------------------------------------------------------------
+   Links die dunkle Konsole (Eingang, Einstellungen, Konvertieren), rechts
+   Playliste und Ausgabe. Farben, Verläufe und Schatten kommen nur aus
+   src/design-system/kodini-console-tokens.css.
+   ========================================================================== */
+
+/* ---------- Kopf: Unternavigation und zweifarbiger Titel, ohne Karte ---------- */
+#app .converter-app-header {
+  display: grid;
+  gap: var(--ds-space-4);
+  margin-block-end: var(--ds-space-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+#app .converter-app-header .converter-nav {
+  justify-content: flex-start;
+  padding: 0;
+}
+
+#app .converter-app-header .converter-nav-links {
+  gap: var(--ds-space-2);
+}
+
+/* Alle Einträge als Pillen; die Startseite steht vorne wie im MP3 Konverter */
+#app .converter-app-header :is(.converter-brand, .nav-link) {
+  min-block-size: 36px;
+  padding-inline: var(--ds-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-text-2);
+  font-size: var(--ds-text-md);
+  font-weight: var(--ds-weight-medium);
+}
+
+#app .converter-app-header :is(.converter-brand, .nav-link):hover {
+  border-color: var(--ds-border);
+  background: var(--ds-surface-2);
+  color: var(--ds-text);
+}
+
+#app .converter-app-header .nav-link[aria-current='page'] {
+  border-color: var(--ds-subnav-active-border);
+  background: var(--ds-subnav-active-bg);
+  color: var(--ds-subnav-active-text);
+  box-shadow: inset 0 -2px 0 var(--ds-subnav-active-border);
+}
+
+#app .converter-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: var(--ds-weight-regular);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+#app .converter-title-gold {
+  color: var(--ds-title-gold);
+}
+
+#app .converter-title-blue {
+  color: var(--ds-title-blue);
+  white-space: nowrap;
+}
+
+/* ---------- Arbeitsfläche: breiter wie im MP3 Konverter ---------- */
+#app .converter-content {
+  max-inline-size: 76rem;
+}
+
+#app .converter-workbench {
+  display: grid;
+  gap: var(--ds-space-4);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  #app .converter-workspace.converter-workbench {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 38%);
+  }
+}
+
+#app .converter-side {
+  display: grid;
+  gap: var(--ds-space-4);
+  min-width: 0;
+}
+
+/* Tailwind-Farben (@theme in style.css) sind auf :root aufgelöst. Die Konsole
+   setzt die --ds-*-Tokens neu, deshalb hier die Brücke erneut, damit
+   bg-surface-1, text-ink & Co. im dunklen Inhalt die Konsolenwerte nutzen. */
+#app :is(.converter-console, .sticky-player) {
+  --color-surface-0: var(--ds-surface-0);
+  --color-surface-1: var(--ds-surface-1);
+  --color-surface-2: var(--ds-surface-2);
+  --color-surface-3: var(--ds-surface-3);
+  --color-line: var(--ds-border);
+  --color-line-strong: var(--ds-border-strong);
+  --color-ink: var(--ds-text);
+  --color-ink-2: var(--ds-text-2);
+  --color-ink-3: var(--ds-text-3);
+  --color-accent: var(--ds-accent);
+  --color-accent-hover: var(--ds-accent-hover);
+  --color-accent-soft: var(--ds-accent-soft);
+  --color-on-accent: var(--ds-on-accent);
+  --color-link: var(--ds-link);
+  --color-success: var(--ds-success);
+  --color-warning: var(--ds-warning);
+  --color-danger: var(--ds-danger);
+  --color-info: var(--ds-info);
+  --shadow-focus: var(--ds-focus-ring);
+}
+
+/* ---------- Konsole ---------- */
+#app .converter-console {
+  display: grid;
+  gap: var(--ds-space-4);
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--eq-console-border);
+  border-radius: 26px;
+  background: var(--eq-console-bg);
+  box-shadow: var(--eq-console-shadow), var(--eq-console-highlight);
+  color: var(--ds-text);
+}
+
+#app .converter-console :focus-visible {
+  outline: 2px solid var(--eq-focus);
+  outline-offset: 2px;
+}
+
+/* Bildschirm mit Kopfzeile (Eingang · Dateien hochladen · bis 5 GB) */
+#app .converter-screen {
+  padding: 8px 12px 10px;
+  border: 1px solid var(--eq-screen-border);
+  border-radius: 14px;
+  background: var(--eq-screen-bg);
+  box-shadow: var(--eq-screen-shadow);
+}
+
+#app .converter-screen-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: 0 4px 6px;
+  font-size: var(--ds-text-md);
+}
+
+#app .converter-screen-head h2 {
+  margin: 0;
+  color: var(--ds-text-3);
+  font-size: var(--ds-text-md);
+  font-weight: var(--ds-weight-regular);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+#app .converter-screen-max {
+  justify-self: end;
+  color: var(--eq-console-gold);
+}
+
+#app .converter-screen-axis {
+  display: flex;
+  justify-content: space-around;
+  margin: 6px 8px 0;
+  color: var(--ds-text-3);
+  font-size: var(--ds-text-xs);
+}
+
+/* Ablagefeld als dunkles Display mit Raster */
+#app .converter-console .converter-upload {
+  padding: clamp(1.25rem, 3.2vh, 2rem) var(--ds-space-4);
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+  box-shadow: none;
+}
+
+#app .converter-console .converter-upload:hover,
+#app .converter-console .converter-upload:focus-within {
+  border-color: var(--eq-console-btn-hover-border);
+}
+
+#app .converter-console .converter-upload[data-dragging='true'] {
+  border-color: var(--eq-rail-blue);
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 2px var(--eq-rail-blue);
+}
+
+#app .converter-console .converter-upload-icon {
+  border-color: var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-gold);
+  box-shadow: var(--eq-btn-highlight);
+}
+
+/* Konsolen-Knöpfe: Dateien/Ordner auswählen, Voreinstellungen, Übergänge */
+#app .converter-console :is(.converter-upload-actions label, .converter-option) {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--ds-text);
+  box-shadow: var(--eq-btn-highlight);
+}
+
+#app .converter-console :is(.converter-upload-actions label, .converter-option):hover {
+  border-color: var(--eq-console-btn-hover-border);
+  background: var(--eq-console-btn-hover);
+}
+
+#app .converter-console .converter-upload-actions label :is(svg) {
+  color: var(--eq-console-gold);
+}
+
+#app .converter-console .converter-option:is([aria-pressed='true'], :has(:checked)) {
+  border-color: var(--eq-console-gold);
+  color: var(--eq-console-gold);
+  box-shadow:
+    var(--eq-btn-highlight),
+    0 0 0 1px var(--eq-console-gold);
+}
+
+#app .converter-console .converter-option:is([aria-pressed='true'], :has(:checked)) span {
+  color: inherit;
+}
+
+/* Einstellungen: Abschnitte ohne eigene Karte, durch Linien getrennt */
+#app .converter-console .converter-settings {
+  padding: var(--ds-space-3) var(--ds-space-1) 0;
+  border: 0;
+  border-block-start: 1px solid var(--eq-console-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#app .converter-console .converter-settings h2 {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-regular);
+}
+
+#app .converter-console :is(.converter-check, .converter-duration) {
+  border-color: var(--eq-console-border);
+  background: var(--eq-console-flat);
+}
+
+#app .converter-console [role='combobox'] {
+  background: var(--eq-console-flat);
+}
+
+#app .converter-console [role='listbox'] {
+  background: var(--ds-surface-1);
+}
+
+/* Status (Playlist bereit / zu groß) als schmale Zeile in der Konsole */
+#app .converter-console .converter-job > section {
+  border-color: var(--eq-console-border);
+  background: var(--eq-console-flat);
+}
+
+/* „Playlist bereit“ nur als Titelzeile: Größe und Limit stehen schon in
+   Playliste und Bildschirmkopf. Warnungen bleiben vollständig. */
+#app .converter-console [data-size-state='ok'] :is(p, dl) {
+  display: none;
+}
+
+#app .converter-console [data-size-state='ok'] h3 {
+  margin: 0;
+}
+
+/* Konvertieren: goldener Reglerknopf */
+#app .converter-console .converter-submit {
+  min-height: 50px;
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 12px;
+  background: var(--eq-knob-gold);
+  color: var(--eq-on-knob);
+  box-shadow: var(--eq-knob-shadow);
+  font-weight: var(--ds-weight-medium);
+}
+
+#app .converter-console .converter-submit:hover:not(:disabled) {
+  background: var(--eq-knob-gold);
+  filter: brightness(1.06);
+}
+
+#app .converter-console .converter-submit:disabled {
+  background: var(--eq-knob-gold);
+  filter: grayscale(0.5);
+}
+
+/* ---------- Seitenspalte: Playliste und Ausgabe ---------- */
+#app .converter-side :is(.converter-track-list, .converter-settings, .converter-empty) {
+  padding: 18px;
+  border-radius: 26px;
+}
+
+#app .converter-empty h2 {
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-text);
+  font-size: var(--ds-text-xl);
+  font-weight: var(--ds-weight-regular);
+}
+
+#app .converter-empty p {
+  margin: 0;
+  padding: 22px 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: 14px;
+  background: var(--ds-surface-2);
+  color: var(--ds-text-2);
+  font-size: var(--ds-text-md);
+  text-align: center;
+}
+
+/* ---------- Player-Leiste: dunkel und schwebend ---------- */
+#app .sticky-player {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 1180px;
+  margin-inline: auto;
+  border: 1px solid var(--eq-console-border);
+  border-radius: 18px;
+  background: var(--eq-console-bg);
+  box-shadow: var(--eq-console-shadow);
+  color: var(--ds-text);
+}
+
+#app .sticky-player :focus-visible {
+  outline: 2px solid var(--eq-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Schmal ---------- */
+@media (max-width: 560px) {
+  #app .converter-console {
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  #app .converter-screen-head {
+    grid-template-columns: 1fr auto;
+  }
+
+  #app .converter-screen-label,
+  #app .converter-screen-axis {
+    display: none;
+  }
+
+  #app .converter-screen-head h2 {
+    text-align: left;
+  }
+
+  #app .sticky-player {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+}

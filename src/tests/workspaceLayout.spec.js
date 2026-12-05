@@ -38,19 +38,21 @@ describe('Arbeitsbereich (Etappe 4)', () => {
     expect(classes.filter((name) => !usedInVue(name))).toEqual([])
   })
 
-  it('App.vue: Titel, Einstellungen und Auftrag liegen in dieser Reihenfolge im Arbeitsbereich', () => {
+  it('App.vue: Konsole (Eingang, Einstellungen, Auftrag) vor Playliste und Ausgabe', () => {
     const order = [
-      'class="converter-workspace"',
-      'class="converter-tracks"',
+      'class="converter-workspace converter-workbench"',
+      'class="converter-console"',
+      'class="converter-tracks converter-screen"',
       '<FileUploader />',
-      '<FileList v-if="store.files.length > 0" />',
       '<div v-if="store.files.length > 0" class="converter-options">',
       '<FormatSelector />',
       '<MixOptions />',
-      '<OutputDetails />',
       'class="converter-job"',
       '<SizeWarning />',
       'converter-submit',
+      'class="converter-side"',
+      '<FileList v-if="store.files.length > 0" />',
+      '<OutputDetails v-if="store.files.length > 0" />',
     ].map((needle) => appVue.indexOf(needle))
     expect(order.every((index) => index >= 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))

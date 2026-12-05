@@ -27,9 +27,11 @@ describe('Texte zu Limits', () => {
     )
   })
 
-  it('Untertitel der App nennt das Gesamtlimit (DE/EN)', () => {
-    expect(i18n.global.t('app.subtitle', {}, { locale: 'de' })).toContain(`${gb} GB`)
-    expect(i18n.global.t('app.subtitle', {}, { locale: 'en' })).toContain(`${gb} GB`)
+  it('Bildschirmkopf der App nennt das Gesamtlimit aus constants.ts (DE/EN)', () => {
+    const size = `${gb} GB`
+    expect(i18n.global.t('app.maxSize', { size }, { locale: 'de' })).toBe(`bis ${gb} GB`)
+    expect(i18n.global.t('app.maxSize', { size }, { locale: 'en' })).toBe(`up to ${gb} GB`)
+    expect(read('src/App.vue')).toContain('`${MAX_PLAYLIST_SIZE / 1024 ** 3} GB`')
   })
 
   it('Landing-Seite nennt das Gesamtlimit (DE/EN)', () => {

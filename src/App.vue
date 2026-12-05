@@ -17,11 +17,15 @@
   import StatusIcon from './components/StatusIcon.vue'
   import { getSharedFiles, clearSharedFiles } from './utils/sharedFileRepository'
   import { logger } from './utils/logger'
-  import { isSharedSource } from './constants'
+  import { ACCEPTED_AUDIO_EXTENSIONS, MAX_PLAYLIST_SIZE, isSharedSource } from './constants'
   import { filesFromDataTransfer, hasDraggedFiles } from './utils/dropFiles'
   import { useToastStore } from './stores/toast'
 
   const store = useConverterStore()
+
+  // Kopfzeile und Formatleiste des Eingangs-Bildschirms (Konsolen-Look)
+  const maxSizeLabel = `${MAX_PLAYLIST_SIZE / 1024 ** 3} GB`
+  const INPUT_FORMAT_LABELS = ACCEPTED_AUDIO_EXTENSIONS.map((ext) => ext.slice(1).toUpperCase())
   const uiStore = useUIStore()
   const { t, locale } = useI18n()
 
@@ -144,21 +148,20 @@
     <div class="converter-content mx-auto">
       <header class="converter-app-header">
         <nav class="converter-nav" :aria-label="t('app.title')">
-          <a href="./" class="converter-brand">
-            <span>{{ t('app.title') }}</span>
-          </a>
           <div class="converter-nav-links">
+            <a href="./" class="converter-brand">
+              <span>{{ t('nav.home') }}</span>
+            </a>
             <span aria-current="page" class="nav-link">{{ t('nav.converter') }}</span>
             <a href="./faq.html" class="nav-link">FAQ</a>
             <a href="./funktion.html" class="nav-link">{{ t('nav.guide') }}</a>
           </div>
         </nav>
-        <div class="converter-header-title">
-          <h1 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-            {{ t('app.title') }}
-          </h1>
-          <p class="text-md text-ink-2 sm:text-lg">{{ t('app.subtitle') }}</p>
-        </div>
+        <!-- Titel zweifarbig wie Startseite und MP3 Konverter: Gold, dann Blau -->
+        <h1 class="converter-title">
+          <span class="converter-title-gold">{{ t('app.titleGold') }}</span
+          ><span class="converter-title-blue">{{ t('app.titleBlue') }}</span>
+        </h1>
       </header>
 
       <!-- Shared files banner -->
@@ -174,47 +177,72 @@
         <span>{{ sharedBanner.message }}</span>
       </div>
 
-      <div v-if="store.status === 'idle'" class="converter-workspace">
-        <div class="converter-tracks">
-          <FileUploader />
+      <!-- Konsolen-Look des MP3 Konverters: links die dunkle Konsole (Eingang,
+           Einstellungen, Konvertieren), rechts Playliste und Ausgabe -->
+      <div v-if="store.status === 'idle'" class="converter-workspace converter-workbench">
+        <div class="converter-console">
+          <div class="converter-tracks converter-screen">
+            <div class="converter-screen-head">
+              <span class="converter-screen-label" aria-hidden="true">{{ t('app.input') }}</span>
+              <h2>{{ t('app.upload') }}</h2>
+              <span class="converter-screen-max">{{
+                t('app.maxSize', { size: maxSizeLabel })
+              }}</span>
+            </div>
+            <FileUploader />
+            <div class="converter-screen-axis" aria-hidden="true">
+              <span v-for="format in INPUT_FORMAT_LABELS" :key="format">{{ format }}</span>
+            </div>
+          </div>
+
+          <div v-if="store.files.length > 0" class="converter-options">
+            <FormatSelector />
+            <MixOptions />
+          </div>
+
+          <div class="converter-job">
+            <SizeWarning />
+
+            <button
+              v-if="store.files.length > 0"
+              type="button"
+              :disabled="!store.canConvert"
+              class="converter-submit w-full rounded-md bg-accent-fill py-3 text-lg font-semibold text-on-accent-fill transition-colors hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-accent-fill"
+              @click="store.convert"
+            >
+              <span class="inline-flex items-center justify-center gap-2">
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                  />
+                </svg>
+                {{ store.files.length }} {{ t('button.convert') }}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="converter-side">
           <FileList v-if="store.files.length > 0" />
-        </div>
-
-        <div v-if="store.files.length > 0" class="converter-options">
-          <FormatSelector />
-          <MixOptions />
-          <OutputDetails />
-        </div>
-
-        <div class="converter-job">
-          <SizeWarning />
-
-          <button
-            v-if="store.files.length > 0"
-            type="button"
-            :disabled="!store.canConvert"
-            class="converter-submit w-full rounded-md bg-accent-fill py-3 text-lg font-semibold text-on-accent-fill transition-colors hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-accent-fill"
-            @click="store.convert"
+          <section
+            v-else
+            class="converter-empty rounded-lg border border-line bg-surface-1"
+            aria-labelledby="playlist-empty-heading"
           >
-            <span class="inline-flex items-center justify-center gap-2">
-              <svg
-                class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                />
-              </svg>
-              {{ store.files.length }} {{ t('button.convert') }}
-            </span>
-          </button>
-        </div>
+            <h2 id="playlist-empty-heading">{{ t('fileList.title') }}</h2>
+            <p>{{ t('app.emptyPlaylist') }}</p>
+          </section>
+          <OutputDetails v-if="store.files.length > 0" />
+        </aside>
       </div>
 
       <ConversionProgress v-else-if="store.status !== 'done'" />
