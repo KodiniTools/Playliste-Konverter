@@ -76,3 +76,43 @@ describe('localizeHtml Randfälle', () => {
     expect(() => localizeHtml('<html lang="de"><title>x</title>', head)).toThrow(/head/)
   })
 })
+
+describe('H1 im Roh-HTML', () => {
+  const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')
+  // Rohe JSON-Dateien: der Vue-i18n-Plugin kompiliert Importe zu Nachrichten-Objekten.
+  const de = JSON.parse(read('src/i18n/locales/de.json'))
+  const en = JSON.parse(read('src/i18n/locales/en.json'))
+  const h1s = (source) => [...source.matchAll(/<h1\b[^>]*>/g)].length
+
+  it.each(Object.keys(PAGES))('%s.html enthält genau eine H1 ohne JavaScript', (key) => {
+    expect(h1s(read(`${key}.html`))).toBe(1)
+  })
+
+  it('app.html: H1 im App-Container entspricht app.title, englisch per localizeHtml', () => {
+    const html = read('app.html')
+    expect(html).toContain(`<div id="app"><h1>${de.app.title}</h1></div>`)
+    const out = localizeHtml(html, {
+      lang: 'en',
+      ...PAGES.app.en,
+      canonical: `${PAGES.app.url}?lang=en`,
+      h1: en.app.title,
+    })
+    expect(out).toContain(`<div id="app"><h1>${en.app.title}</h1></div>`)
+    expect(h1s(out)).toBe(1)
+  })
+
+  it('Container ohne H1 bricht ab', () => {
+    const html = read('app.html').replace('<div id="app"><h1>', '<div id="app"><h2>')
+    expect(() =>
+      localizeHtml(html, { lang: 'en', ...PAGES.app.en, canonical: 'https://x/', h1: 'H' }),
+    ).toThrow(/h1/)
+  })
+
+  it('alle Titel halten höchstens 65 Zeichen (escaped)', () => {
+    for (const page of Object.values(PAGES)) {
+      for (const locale of ['de', 'en']) {
+        expect(escapeHtml(page[locale].title).length, page[locale].title).toBeLessThanOrEqual(65)
+      }
+    }
+  })
+})
