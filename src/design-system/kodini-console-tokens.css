@@ -6,12 +6,17 @@
    stehen in src/styles/kodini-console.css und nutzen nur diese Variablen.
 
    Die Seitenfläche (warm/Navy) steht in kodini-warm-tokens.css.
-   2. Konsole: bleibt in beiden Themes dunkel. Sie setzt die --ds-*-Tokens
-      für ihren Inhalt neu, damit Tailwind-Klassen (bg-surface-1, text-ink …)
-      darin automatisch dunkel rendern.
+   2. Konsole dunkel (Standard und dunkles Theme). Sie setzt die
+      --ds-*-Tokens für ihren Inhalt neu, damit Tailwind-Klassen
+      (bg-surface-1, text-ink …) darin automatisch dunkel rendern.
+   3. Konsole hell (helles Theme): gleiche Variablen, helles Gehäuse, weißer
+      Bildschirm, dunkle Schrift. Goldknopf bleibt. Der MP3 Konverter hat keine
+      helle Konsole; Werte daher aus der warmen Seitenpalette abgeleitet.
+      WCAG AA (Text 4,5:1, Rahmen/Fokus 3:1 auf jeder Fläche und jedem
+      Verlaufsstopp) geprüft in src/tests/consoleLook.spec.js.
    ========================================================================== */
 
-/* === 2. Konsole (theme-unabhängig dunkel) === */
+/* === 2. Konsole dunkel === */
 #app .converter-console,
 #app .sticky-player {
   --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
@@ -62,4 +67,59 @@
   --ds-focus-ring: 0 0 0 2px #16181d, 0 0 0 4px #69dce8;
   --ds-panel-shadow: none;
   color-scheme: dark;
+}
+
+/* === 3. Konsole hell === */
+.light-theme #app .converter-console,
+.light-theme #app .sticky-player,
+:root[data-theme='light'] #app .converter-console,
+:root[data-theme='light'] #app .sticky-player {
+  --eq-console-bg: linear-gradient(180deg, #f3f0e9, #e3ded2);
+  --eq-console-flat: #f7f5f0;
+  --eq-console-border: #c9c2b3;
+  --eq-console-gold: #775115;
+  --eq-console-btn: linear-gradient(180deg, #ffffff, #eeebe3);
+  --eq-console-btn-hover: linear-gradient(180deg, #fffdf7, #e6e1d5);
+  --eq-console-btn-border: #7c7668;
+  --eq-console-btn-hover-border: #8f6320;
+  --eq-console-shadow: 0 30px 60px -24px rgb(40 30 10 / 28%);
+  --eq-console-highlight: inset 0 1px 0 rgb(255 255 255 / 90%);
+  --eq-btn-highlight: inset 0 1px 0 rgb(255 255 255 / 90%);
+  --eq-screen-bg: linear-gradient(180deg, #ffffff, #f2efe8);
+  --eq-screen-border: #c9c2b3;
+  --eq-screen-shadow: inset 0 1px 0 #ffffff, 0 2px 8px rgb(40 30 10 / 10%);
+  --eq-lcd-bg: #fbfaf6;
+  --eq-lcd-border: #7c7668;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgb(20 33 58 / 5%) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgb(20 33 58 / 5%) 0 1px, transparent 1px 25%);
+  --eq-knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b98232 62%, #e2b56a 100%);
+  --eq-knob-border: #7a5218;
+  --eq-knob-shadow: 0 3px 6px rgb(60 40 10 / 25%), inset 0 1px 0 rgb(255 255 255 / 60%);
+  --eq-on-knob: #2a1a04;
+  --eq-rail-blue: #0058a0;
+  --eq-focus: #0058a0;
+
+  /* Tokens für den Inhalt der Konsole: helle Flächen, dunkle Schrift */
+  --ds-surface-0: #f4f2ec;
+  --ds-surface-1: #ffffff;
+  --ds-surface-2: #f1eee7;
+  --ds-surface-3: #e6e2d8;
+  --ds-border: #d3cdc0;
+  --ds-border-strong: #7c7668;
+  --ds-text: #14213a;
+  --ds-text-2: #3b4659;
+  --ds-text-3: #4b566b;
+  --ds-accent: #7a5418;
+  --ds-accent-hover: #67470f;
+  --ds-accent-soft: rgb(143 99 32 / 12%);
+  --ds-on-accent: #ffffff;
+  --ds-link: #0058a0;
+  --ds-success: #176c3b;
+  --ds-warning: #85560f;
+  --ds-danger: #b3302f;
+  --ds-info: #0f5aa8;
+  --ds-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #0058a0;
+  --ds-panel-shadow: none;
+  color-scheme: light;
 }
