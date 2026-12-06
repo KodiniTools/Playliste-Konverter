@@ -41,6 +41,15 @@ const consoleTokens = parseBlock(
   'kodini-console-tokens.css',
 )
 
+const consoleLight = parseBlock(
+  tokensCss,
+  ".light-theme #app .converter-console,\n.light-theme #app .sticky-player,\n:root[data-theme='light'] #app .converter-console,\n:root[data-theme='light'] #app .sticky-player",
+  'kodini-console-tokens.css',
+)
+
+/** Alle Farben eines Tokens (Einzelfarbe oder jeder Verlaufsstopp) */
+const colorsOf = (tokens, name) => tokens[name]?.match(/#[0-9a-f]{6}/gi) ?? []
+
 const SURFACES = ['--ds-surface-0', '--ds-surface-1', '--ds-surface-2', '--ds-surface-3']
 const TEXTS = ['--ds-text', '--ds-text-2', '--ds-text-3']
 
@@ -146,5 +155,80 @@ describe('Konsolen-Look (MP3 Konverter)', () => {
     expect(appVue).toContain("t('app.titleGold')")
     expect(appVue).toContain("t('app.titleBlue')")
     expect(appVue).toMatch(/class="converter-screen-axis" aria-hidden="true"/)
+  })
+
+  describe('helle Konsole (helles Theme)', () => {
+    // Jede Fläche, auf der in der hellen Konsole Text, Rahmen oder Fokus liegen
+    const BACKGROUNDS = [
+      ...SURFACES,
+      '--eq-console-flat',
+      '--eq-lcd-bg',
+      '--eq-console-bg',
+      '--eq-screen-bg',
+      '--eq-console-btn',
+      '--eq-console-btn-hover',
+    ].flatMap((name) => colorsOf(consoleLight, name).map((color) => [name, color]))
+
+    function below(names, minimum) {
+      const failures = []
+      for (const name of names) {
+        for (const [bgName, bg] of BACKGROUNDS) {
+          const ratio = contrastRatio(consoleLight[name], bg)
+          if (ratio < minimum) failures.push(`${name} auf ${bgName} ${bg}: ${ratio.toFixed(2)}`)
+        }
+      }
+      return failures
+    }
+
+    it('setzt jede Variable der dunklen Konsole neu, nichts fällt auf Dunkel zurück', () => {
+      const missing = Object.keys(consoleTokens).filter((name) => !(name in consoleLight))
+      expect(BACKGROUNDS.length).toBeGreaterThan(12)
+      expect(missing).toEqual([])
+    })
+
+    it('Text, Links, Gold und Statusfarben: WCAG AA 4,5:1 auf jeder Fläche und jedem Verlaufsstopp', () => {
+      const texts = [
+        ...TEXTS,
+        '--ds-accent',
+        '--ds-link',
+        '--eq-console-gold',
+        '--ds-success',
+        '--ds-warning',
+        '--ds-danger',
+        '--ds-info',
+      ]
+      expect(below(texts, 4.5)).toEqual([])
+    })
+
+    it('Rahmen, Fokus und Ablage-Markierung: 3:1 (WCAG 1.4.11) auf jeder Fläche', () => {
+      const ui = [
+        '--ds-border-strong',
+        '--eq-console-btn-border',
+        '--eq-console-btn-hover-border',
+        '--eq-lcd-border',
+        '--eq-focus',
+        '--eq-rail-blue',
+        '--ds-accent',
+      ]
+      expect(below(ui, 3)).toEqual([])
+      expect(consoleLight['--ds-focus-ring']).toContain(consoleLight['--eq-focus'])
+    })
+
+    it('gefüllte Akzentfläche und Goldknopf bleiben lesbar', () => {
+      expect(
+        contrastRatio(consoleLight['--ds-on-accent'], consoleLight['--ds-accent']),
+      ).toBeGreaterThanOrEqual(4.5)
+      for (const stop of colorsOf(consoleLight, '--eq-knob-gold')) {
+        expect(contrastRatio(consoleLight['--eq-on-knob'], stop)).toBeGreaterThanOrEqual(4.5)
+      }
+    })
+
+    it('native Bedienelemente folgen dem hellen Schema, die dunkle Konsole bleibt dunkel', () => {
+      expect(tokensCss).toMatch(
+        /:root\[data-theme='light'\] #app \.converter-console[\s\S]*color-scheme: light;/,
+      )
+      expect(consoleTokens['--ds-surface-1']).toBe('#1f2228')
+      expect(consoleTokens['--ds-text']).toBe('#eef1f5')
+    })
   })
 })
