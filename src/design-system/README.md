@@ -75,7 +75,8 @@ gesetzt), es gibt keine `dark:`-Varianten mehr:
 
 - Gold ist Vollfläche nur für die Primäraktion (Konvertieren, Dateien auswählen, Download) und den
   aktiven Play-Button. Diese Flächen nutzen `bg-accent-fill` mit `text-on-accent-fill`
-  (`kodini-button-tokens.css`, Werte des Playlist Generators).
+  (`kodini-button-tokens.css`, Hellgold: dunkel Schrift `#2a1a04`, hell weiße Schrift mit
+  1-px-Umriss `#2a1a04`, Rahmen `#7a5218`).
 - Ein Rahmen (1 px), drei Radien, Schatten nur für Overlays. Hover ändert Farbe, nie Größe.
 - Status wird benannt, nicht gefärbt: Icon (`StatusIcon.vue`) + Text + 3-px-Kante links auf
   `surface-1`, nie als Flächenfüllung. Statusfarben als Text nur auf `surface-1` (auf `surface-2`

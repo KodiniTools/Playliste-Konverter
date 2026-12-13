@@ -23,6 +23,8 @@
 :root[data-theme] body > .global-nav .global-nav-lang-btn.active {
   background: var(--ds-accent-fill) var(--ds-accent-fill-grad) !important;
   color: var(--ds-on-accent-fill) !important;
+  box-shadow: inset 0 0 0 1px var(--ds-accent-fill-border) !important;
+  text-shadow: var(--ds-on-accent-fill-outline) !important;
 }
 
 :root[data-theme] body > .global-nav .global-nav-lang-btn.active:hover {

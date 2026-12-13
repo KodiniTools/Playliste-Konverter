@@ -1,6 +1,6 @@
 /**
- * Gefüllte Buttons übernehmen Hintergrund und Schriftfarbe des Playlist
- * Generators (src/design-system/kodini-button-tokens.css).
+ * Gefüllte Buttons sind hellgold (src/design-system/kodini-button-tokens.css):
+ * dunkel mit Schrift #2a1a04, hell mit weißer Schrift und 1-px-Umriss.
  *
  * Die Tests sichern
  * - die übernommenen Werte in dunkel und hell samt WCAG AA,
@@ -35,53 +35,87 @@ function vueFiles(dir) {
   })
 }
 
-describe('Gefüllte Buttons wie im Playlist Generator', () => {
-  it('übernimmt die Werte des Generators für dunkel und hell', () => {
-    expect(tokens.dark).toEqual({
-      '--ds-accent-fill': '#8f6320',
-      '--ds-accent-fill-hover': '#9a6b24',
-      '--ds-on-accent-fill': '#ffffff',
-      '--ds-accent-fill-grad': 'linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)',
+describe('Gefüllte Buttons in Hellgold', () => {
+  it('Hellgold: Werte für dunkel und hell', () => {
+    expect(tokens.dark).toMatchObject({
+      '--ds-accent-fill': '#e2b56a',
+      '--ds-accent-fill-hover': '#e8c07a',
+      '--ds-on-accent-fill': '#2a1a04',
+      '--ds-on-accent-fill-outline': 'none',
+      '--ds-on-accent-fill-icon-outline': 'none',
+      '--ds-accent-fill-border': '#7a5218',
+      '--ds-accent-fill-grad': 'linear-gradient(180deg, #f7dca0 0%, #e2b56a 50%, #d09c4a 100%)',
       '--ds-accent-fill-grad-hover':
-        'linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)',
+        'linear-gradient(180deg, #f7dca0 0%, #e8c07a 50%, #d6a352 100%)',
     })
-    expect(tokens.light).toEqual({
-      '--ds-accent-fill': '#8f6320',
-      '--ds-accent-fill-hover': '#7d561c',
+    expect(tokens.light).toMatchObject({
+      '--ds-accent-fill': '#ecc88a',
+      '--ds-accent-fill-hover': '#e2b56a',
       '--ds-on-accent-fill': '#ffffff',
-      '--ds-accent-fill-grad': 'linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%)',
+      '--ds-accent-fill-border': '#7a5218',
+      '--ds-accent-fill-grad': 'linear-gradient(180deg, #fae6ba 0%, #ecc88a 50%, #d09c4a 100%)',
       '--ds-accent-fill-grad-hover':
-        'linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%)',
+        'linear-gradient(180deg, #f7dca0 0%, #e2b56a 50%, #d09c4a 100%)',
     })
   })
 
-  it.each(['dark', 'light'])('%s: Schrift erfüllt WCAG AA auf Fläche und Hover', (theme) => {
-    const c = tokens[theme]
-    expect(contrastRatio(c['--ds-on-accent-fill'], c['--ds-accent-fill'])).toBeGreaterThanOrEqual(
-      4.5,
-    )
-    expect(
-      contrastRatio(c['--ds-on-accent-fill'], c['--ds-accent-fill-hover']),
-    ).toBeGreaterThanOrEqual(4.5)
+  /** Alle Goldstufen eines Themes: Fläche, Hover und jeder Verlaufsstopp. */
+  const goldStops = (c) => {
+    const stops = [c['--ds-accent-fill'], c['--ds-accent-fill-hover']]
+    for (const token of ['--ds-accent-fill-grad', '--ds-accent-fill-grad-hover']) {
+      const grad = c[token].match(/#[0-9a-f]{6}/gi) ?? []
+      expect(grad).toHaveLength(3)
+      stops.push(...grad)
+    }
+    return stops
+  }
+  const INK = '#2a1a04'
+
+  it('dunkel: Schrift #2a1a04 erreicht auf jeder Goldstufe mindestens 6,8:1', () => {
+    const c = tokens.dark
+    for (const stop of goldStops(c)) {
+      expect(contrastRatio(c['--ds-on-accent-fill'], stop), stop).toBeGreaterThanOrEqual(6.8)
+    }
   })
 
-  it.each(['dark', 'light'])(
-    '%s: jeder Stopp des Verlaufs erfüllt mit weißer Schrift WCAG AA',
-    (theme) => {
-      const c = tokens[theme]
-      for (const token of ['--ds-accent-fill-grad', '--ds-accent-fill-grad-hover']) {
-        const stops = c[token].match(/#[0-9a-f]{6}/gi) ?? []
-        expect(stops).toHaveLength(3)
-        for (const stop of stops) {
-          expect(contrastRatio(c['--ds-on-accent-fill'], stop)).toBeGreaterThanOrEqual(4.5)
-        }
-      }
-    },
-  )
+  it('hell: weiße Schrift mit 1-px-Umriss #2a1a04 (Umriss ≥ 6,8:1 auf Gold, Weiß 16,8:1 zum Umriss)', () => {
+    const c = tokens.light
+    const outline = c['--ds-on-accent-fill-outline']
+    const offsets = [...outline.matchAll(/(-?\d+)(?:px)? (-?\d+)(?:px)? 0 (#[0-9a-f]{6})/gi)]
+    // Acht Richtungen, je 1 px, kein Weichzeichner: geschlossener schmaler Umriss
+    expect(offsets).toHaveLength(8)
+    for (const [, x, y, color] of offsets) {
+      expect(Math.max(Math.abs(Number(x)), Math.abs(Number(y)))).toBe(1)
+      expect(color).toBe(INK)
+    }
+    expect(c['--ds-on-accent-fill-icon-outline'].match(/drop-shadow\(/g)).toHaveLength(4)
+    expect(c['--ds-on-accent-fill-icon-outline']).not.toMatch(/#(?!2a1a04)[0-9a-f]{6}/i)
+    for (const stop of goldStops(c)) {
+      expect(contrastRatio(INK, stop), stop).toBeGreaterThanOrEqual(6.8)
+    }
+    expect(contrastRatio(c['--ds-on-accent-fill'], INK)).toBeGreaterThanOrEqual(16.8)
+  })
+
+  it('hell: Rahmen #7a5218 hebt die Fläche auf hellen Seiten mit ≥ 6,3:1 ab', () => {
+    const border = tokens.light['--ds-accent-fill-border']
+    // Seitenflächen der warmen Palette (kodini-warm-tokens.css) und Weiß
+    for (const page of ['#f6f5f1', '#ffffff']) {
+      expect(contrastRatio(border, page)).toBeGreaterThanOrEqual(6.3)
+    }
+  })
 
   it('App: Tailwind-Klassen bg-accent-fill und hover:bg-accent-fill-hover tragen den Verlauf', () => {
     const style = withoutComments(read('../style.css'))
     expect(style).toMatch(/\.bg-accent-fill \{\s*background-image: var\(--ds-accent-fill-grad\);/)
+    expect(style).toMatch(
+      /\.bg-accent-fill \{[^}]*border: 1px solid var\(--ds-accent-fill-border\);/,
+    )
+    expect(style).toMatch(
+      /\.text-on-accent-fill \{\s*text-shadow: var\(--ds-on-accent-fill-outline\);/,
+    )
+    expect(style).toMatch(
+      /\.text-on-accent-fill svg \{\s*filter: var\(--ds-on-accent-fill-icon-outline\);/,
+    )
     expect(style).toMatch(
       /\.hover\\:bg-accent-fill-hover:hover:not\(:disabled\) \{\s*background-image: var\(--ds-accent-fill-grad-hover\);/,
     )
@@ -119,6 +153,12 @@ describe('Gefüllte Buttons wie im Playlist Generator', () => {
     )
     expect(landing).toMatch(
       /\.landing \.btn-primary:hover \{\s*background: var\(--ds-accent-fill-hover\) var\(--ds-accent-fill-grad-hover\);/,
+    )
+    expect(home).toMatch(
+      /\.btn-hero \{[^}]*border: 1px solid var\(--ds-accent-fill-border\);\s*text-shadow: var\(--ds-on-accent-fill-outline\);/,
+    )
+    expect(landing).toMatch(
+      /\.landing \.btn-primary \{[^}]*border-color: var\(--ds-accent-fill-border\);\s*text-shadow: var\(--ds-on-accent-fill-outline\);/,
     )
     expect(home + landing).not.toMatch(/var\(--ds-on-accent\)/)
   })

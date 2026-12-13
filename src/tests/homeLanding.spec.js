@@ -107,8 +107,22 @@ describe('Startseite: Werte des Audio Normalizers', () => {
   })
 
   it('Titelgröße und Hero-Raster wie im Normalizer', () => {
-    expect(css).toMatch(/\.hero-title \{[^}]*font-size: clamp\(2\.25rem, 5\.25vw, 4\.5rem\);/)
+    // Höchstens 62 px, damit „Wiedergabelisten-“ in die Spalte passt (s. Titel-Test)
+    expect(css).toMatch(/\.hero-title \{[^}]*font-size: clamp\(2\.25rem, 5vw, 3\.875rem\);/)
     expect(css).toMatch(/grid-template-columns: minmax\(0, 0\.9fr\) minmax\(0, 1\.1fr\);/)
+  })
+
+  it('Titel bricht nur am Bindestrich um: „Wiedergabelisten-“ passt bei höchster Schriftgröße in die Spalte', () => {
+    // Teilung im Markup: Gold endet mit Bindestrich, Blau ist ein eigenes Wort
+    expect(html).toContain(
+      '<span class="hero-title-gold" data-i18n="hero.title.gold">Wiedergabelisten-</span><span class="hero-title-blue" data-i18n="hero.title.blue">Konverter</span>',
+    )
+    expect(html).toContain("'hero.title.gold': 'Wiedergabelisten-',")
+    // Gemessen per Playwright (Supreme, letter-spacing -0.045em): „Wiedergabelisten-“
+    // ist 7,35 em breit; die Textspalte ist ab 1280 px Viewport 472 px breit.
+    const max = css.match(/\.hero-title \{[^}]*font-size: clamp\([^,]+, [^,]+, ([\d.]+)rem\);/)
+    expect(max).not.toBeNull()
+    expect(Number(max[1]) * 16 * 7.35).toBeLessThanOrEqual(472)
   })
 })
 
