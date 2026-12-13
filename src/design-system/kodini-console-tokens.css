@@ -10,7 +10,8 @@
       --ds-*-Tokens für ihren Inhalt neu, damit Tailwind-Klassen
       (bg-surface-1, text-ink …) darin automatisch dunkel rendern.
    3. Konsole hell (helles Theme): gleiche Variablen, helles Gehäuse, weißer
-      Bildschirm, dunkle Schrift. Goldknopf bleibt. Der MP3 Konverter hat keine
+      Bildschirm, dunkle Schrift. Goldknopf hellgold mit weißer Schrift und
+      1-px-Umriss #2a1a04 wie alle gefüllten Buttons (kodini-button-tokens.css). Der MP3 Konverter hat keine
       helle Konsole; Werte daher aus der warmen Seitenpalette abgeleitet.
       WCAG AA (Text 4,5:1, Rahmen/Fokus 3:1 auf jeder Fläche und jedem
       Verlaufsstopp) geprüft in src/tests/consoleLook.spec.js.
@@ -38,7 +39,7 @@
   --eq-lcd-grid:
     repeating-linear-gradient(90deg, rgb(255 255 255 / 3.5%) 0 1px, transparent 1px 11.11%),
     repeating-linear-gradient(0deg, rgb(255 255 255 / 3.5%) 0 1px, transparent 1px 25%);
-  --eq-knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b98232 62%, #e2b56a 100%);
+  --eq-knob-gold: linear-gradient(180deg, #f7dca0 0%, #e2b56a 50%, #d09c4a 100%);
   --eq-knob-border: #7a5218;
   --eq-knob-shadow: 0 3px 6px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 255 255 / 60%);
   --eq-on-knob: #2a1a04;
@@ -93,10 +94,10 @@
   --eq-lcd-grid:
     repeating-linear-gradient(90deg, rgb(20 33 58 / 5%) 0 1px, transparent 1px 11.11%),
     repeating-linear-gradient(0deg, rgb(20 33 58 / 5%) 0 1px, transparent 1px 25%);
-  --eq-knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b98232 62%, #e2b56a 100%);
+  --eq-knob-gold: linear-gradient(180deg, #fae6ba 0%, #ecc88a 50%, #d09c4a 100%);
   --eq-knob-border: #7a5218;
   --eq-knob-shadow: 0 3px 6px rgb(60 40 10 / 25%), inset 0 1px 0 rgb(255 255 255 / 60%);
-  --eq-on-knob: #2a1a04;
+  --eq-on-knob: #ffffff;
   --eq-rail-blue: #0058a0;
   --eq-focus: #0058a0;
 

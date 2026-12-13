@@ -243,6 +243,12 @@ html {
 .landing .btn-primary {
   background: var(--ds-accent-fill) var(--ds-accent-fill-grad);
   color: var(--ds-on-accent-fill);
+  border-color: var(--ds-accent-fill-border);
+  text-shadow: var(--ds-on-accent-fill-outline);
+}
+
+.landing .btn-primary svg {
+  filter: var(--ds-on-accent-fill-icon-outline);
 }
 
 .landing .btn-primary:hover {

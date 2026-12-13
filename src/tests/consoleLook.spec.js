@@ -218,8 +218,19 @@ describe('Konsolen-Look (MP3 Konverter)', () => {
       expect(
         contrastRatio(consoleLight['--ds-on-accent'], consoleLight['--ds-accent']),
       ).toBeGreaterThanOrEqual(4.5)
+      // Goldknopf hell wie alle gefüllten Buttons: weiße Schrift mit Umriss #2a1a04
+      // (text-shadow aus --ds-on-accent-fill-outline), der Umriss trägt den Kontrast.
+      expect(consoleLight['--eq-on-knob']).toBe('#ffffff')
+      // Konsolenknöpfe (Dateien auswählen) bekommen den Umriss nicht
+      expect(consoleCss).toMatch(
+        /:is\(\.converter-upload-actions label, \.converter-option\) \{[^}]*text-shadow: none;/,
+      )
+      expect(consoleCss).toMatch(/\.converter-upload-actions label :is\(svg\) \{[^}]*filter: none;/)
+      expect(consoleCss).toMatch(
+        /\.converter-submit \{[^}]*color: var\(--eq-on-knob\);\s*text-shadow: var\(--ds-on-accent-fill-outline\);/,
+      )
       for (const stop of colorsOf(consoleLight, '--eq-knob-gold')) {
-        expect(contrastRatio(consoleLight['--eq-on-knob'], stop)).toBeGreaterThanOrEqual(4.5)
+        expect(contrastRatio('#2a1a04', stop)).toBeGreaterThanOrEqual(6.8)
       }
     })
 

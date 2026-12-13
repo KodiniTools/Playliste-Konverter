@@ -1,28 +1,43 @@
 /* ==========================================================================
    Tokens der gefüllten Buttons, geladen nach den Paletten der Oberfläche.
    --------------------------------------------------------------------------
-   Werte aus dem Playlist Generator (src/design-system/tokens-v2.css, Stand
-   c66577a: --ds-accent-fill, --ds-accent-fill-hover, --ds-on-accent). Die
-   Schriftfarbe heißt hier --ds-on-accent-fill, weil --ds-on-accent in diesem
-   Projekt weiter zur Goldfarbe --ds-accent gehört.
+   Hellgold auf Startseite, FAQ, Anleitung und Konverter (Vorgabe des Users,
+   13.12.2026). Goldstufen wie die Goldknöpfe des MP3 Konverters
+   (converter-console.css, --eq-knob-gold, Rahmen #7a5218, Schrift #2a1a04).
+   Die Schriftfarbe heißt hier --ds-on-accent-fill, weil --ds-on-accent in
+   diesem Projekt weiter zur Goldfarbe --ds-accent gehört.
    Geladen von foundation.css (App, FAQ, Anleitung) und home.css (Startseite).
-   Verlauf (Equalizer-19-Muster): --ds-accent-fill-grad(-hover) liegt über der
-   Fläche; jeder Stopp erreicht mit Weiß mindestens 4,5:1.
+
+   Kontraste (WCAG 2.2, geprüft in src/tests/buttonFill.spec.js):
+   - Dunkel: Schrift #2a1a04 auf jeder Goldstufe 6,8–12,6:1.
+   - Hell: weiße Schrift mit 1-px-Umriss #2a1a04. Ein schmaler Umriss zählt
+     als Teil des Buchstabens (Definition „contrast ratio“, Note 5): Umriss
+     gegen Gold 6,8–13,7:1, Weiß gegen Umriss 16,8:1.
+   - Rahmen #7a5218 hebt die Fläche auf hellen Seiten ab (≥ 6,3:1, 1.4.11).
    ========================================================================== */
 
 :root {
-  --ds-accent-fill: #8f6320;
-  --ds-accent-fill-hover: #9a6b24;
-  --ds-on-accent-fill: #ffffff;
-  --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  --ds-accent-fill: #e2b56a;
+  --ds-accent-fill-hover: #e8c07a;
+  --ds-on-accent-fill: #2a1a04;
+  --ds-on-accent-fill-outline: none;
+  --ds-on-accent-fill-icon-outline: none;
+  --ds-accent-fill-border: #7a5218;
+  --ds-accent-fill-grad: linear-gradient(180deg, #f7dca0 0%, #e2b56a 50%, #d09c4a 100%);
+  --ds-accent-fill-grad-hover: linear-gradient(180deg, #f7dca0 0%, #e8c07a 50%, #d6a352 100%);
 }
 
 .light-theme,
 :root[data-theme='light'] {
-  --ds-accent-fill: #8f6320;
-  --ds-accent-fill-hover: #7d561c;
+  --ds-accent-fill: #ecc88a;
+  --ds-accent-fill-hover: #e2b56a;
   --ds-on-accent-fill: #ffffff;
-  --ds-accent-fill-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --ds-accent-fill-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  --ds-on-accent-fill-outline:
+    1px 0 0 #2a1a04, -1px 0 0 #2a1a04, 0 1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px 1px 0 #2a1a04,
+    -1px 1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px -1px 0 #2a1a04;
+  --ds-on-accent-fill-icon-outline: drop-shadow(1px 0 0 #2a1a04) drop-shadow(-1px 0 0 #2a1a04)
+    drop-shadow(0 1px 0 #2a1a04) drop-shadow(0 -1px 0 #2a1a04);
+  --ds-accent-fill-border: #7a5218;
+  --ds-accent-fill-grad: linear-gradient(180deg, #fae6ba 0%, #ecc88a 50%, #d09c4a 100%);
+  --ds-accent-fill-grad-hover: linear-gradient(180deg, #f7dca0 0%, #e2b56a 50%, #d09c4a 100%);
 }

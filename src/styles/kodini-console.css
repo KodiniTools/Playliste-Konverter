@@ -204,6 +204,9 @@
   border: 1px solid var(--eq-console-btn-border);
   background: var(--eq-console-btn);
   color: var(--ds-text);
+  /* „Dateien auswählen“ trägt text-on-accent-fill, ist hier aber ein Konsolenknopf:
+     kein Umriss der gefüllten Buttons auf dunkler Schrift */
+  text-shadow: none;
   box-shadow: var(--eq-btn-highlight);
 }
 
@@ -214,6 +217,7 @@
 
 #app .converter-console .converter-upload-actions label :is(svg) {
   color: var(--eq-console-gold);
+  filter: none;
 }
 
 #app .converter-console .converter-option:is([aria-pressed='true'], :has(:checked)) {
@@ -279,6 +283,7 @@
   border-radius: 12px;
   background: var(--eq-knob-gold);
   color: var(--eq-on-knob);
+  text-shadow: var(--ds-on-accent-fill-outline);
   box-shadow: var(--eq-knob-shadow);
   font-weight: var(--ds-weight-medium);
 }

@@ -166,6 +166,16 @@
 @layer utilities {
   .bg-accent-fill {
     background-image: var(--ds-accent-fill-grad);
+    border: 1px solid var(--ds-accent-fill-border);
+  }
+
+  /* Hell: weiße Schrift mit 1-px-Umriss, Icons ebenso (Token in dunkel: none) */
+  .text-on-accent-fill {
+    text-shadow: var(--ds-on-accent-fill-outline);
+  }
+
+  .text-on-accent-fill svg {
+    filter: var(--ds-on-accent-fill-icon-outline);
   }
 
   .hover\:bg-accent-fill-hover:hover:not(:disabled) {
