@@ -1,11 +1,10 @@
 /**
  * Aktive Sprache in der zentralen SSI-Navigation (.global-nav-lang-btn.active).
  *
- * Fehlerbild: Auf der Startseite war die gewählte Sprache nicht zu erkennen,
- * weil home.css jedem Element im Partial Hintergrund und Textfarbe nimmt. Auf
- * den übrigen Seiten färbte das Partial sie in der Linkfarbe statt wie im
- * Playlist Generator. Die Tests sichern die Markierung in beiden Stylesheets
- * und dass sie über den erzwingenden Regeln liegt.
+ * Seit 14.12.2026 kommt die Markierung nur noch zentral aus dem Home-Partial
+ * (KodiniTools/Kodinitools-Home: src/styles/nav-lang-switcher.css, Hellgold).
+ * Die Tests sichern, dass die Stylesheets des Konverters sie nicht mehr selbst
+ * färben und dass der zentrale Selektor über den erzwingenden Regeln liegt.
  */
 import { describe, expect, it } from 'vitest'
 import { normalize, readRelative } from '../design-system/__tests__/tokenTestUtils'
@@ -36,26 +35,20 @@ function rules(css) {
   }))
 }
 
-const FILL = /background(?:-color)?: var\(--ds-accent-fill\) !important;/
-const TEXT = /color: var\(--ds-on-accent-fill\) !important;/
+/** Selektor der zentralen Regel im Home-Partial (vier IDs). */
+const CENTRAL =
+  'html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active'
 
 describe('Aktive Sprache in der zentralen Navigation', () => {
-  it('Startseite: markiert die aktive Sprache gefüllt wie den Primärbutton', () => {
-    const marker = rules(homeCss).filter((rule) =>
-      rule.selectors.some((selector) => selector.includes('.global-nav-lang-btn.active')),
-    )
-    expect(marker).toHaveLength(1)
-    expect(marker[0].body).toMatch(FILL)
-    expect(marker[0].body).toMatch(TEXT)
+  it('Startseite, App, FAQ und Anleitung: keine eigene Markierung im Konverter', () => {
+    expect(homeCss).not.toContain('.global-nav-lang-')
+    expect(headerCss).not.toContain('.global-nav-lang-')
   })
 
-  it('Startseite: die Markierung liegt über jeder Regel, die Partial-Textfarben erzwingt', () => {
-    const all = rules(homeCss)
-    const marker = all.find((rule) => rule.selectors[0].includes('.global-nav-lang-btn.active'))
-    const markerSpecificity = specificity(marker.selectors[0])
-    const forcing = all.filter(
+  it('Startseite: die zentrale Markierung liegt über jeder Regel, die Partial-Textfarben erzwingt', () => {
+    const centralSpecificity = specificity(CENTRAL)
+    const forcing = rules(homeCss).filter(
       (rule) =>
-        rule !== marker &&
         rule.selectors.some((selector) => selector.startsWith('body > :not(#app)')) &&
         /(?:^|[;\s])color: [^;]+ !important/.test(rule.body),
     )
@@ -64,18 +57,14 @@ describe('Aktive Sprache in der zentralen Navigation', () => {
     for (const rule of forcing) {
       for (const selector of rule.selectors) {
         expect(
-          outranks(markerSpecificity, specificity(selector)),
-          `${selector} schlägt die Markierung`,
+          outranks(centralSpecificity, specificity(selector)),
+          `${selector} schlägt die zentrale Markierung`,
         ).toBe(true)
       }
     }
   })
 
-  it('App, FAQ und Anleitung: markieren die aktive Sprache gleich', () => {
-    expect(headerCss).toMatch(
-      /:root\[data-theme\] body > \.global-nav \.global-nav-lang-btn\.active \{ background: var\(--ds-accent-fill\) var\(--ds-accent-fill-grad\) !important; color: var\(--ds-on-accent-fill\) !important; box-shadow: inset 0 0 0 1px var\(--ds-accent-fill-border\) !important; text-shadow: var\(--ds-on-accent-fill-outline\) !important; \}/,
-    )
-    // foundation.css nimmt die zentrale Navigation von den erzwingenden Regeln aus
+  it('foundation.css nimmt die zentrale Navigation von den erzwingenden Regeln aus', () => {
     expect(foundationCss).not.toMatch(/body > :not\(#app\):not\(script\)/)
     expect(foundationCss).toContain('body > :not(#app, .global-nav):not(script)')
   })

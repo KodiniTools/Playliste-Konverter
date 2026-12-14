@@ -18,18 +18,7 @@
   color: var(--ds-text);
 }
 
-/* Aktive Sprache wie im Playlist Generator: gefüllt wie der Primärbutton. Das
-   Partial färbt sie sonst mit --accent-color (hier die Linkfarbe). */
-:root[data-theme] body > .global-nav .global-nav-lang-btn.active {
-  background: var(--ds-accent-fill) var(--ds-accent-fill-grad) !important;
-  color: var(--ds-on-accent-fill) !important;
-  box-shadow: inset 0 0 0 1px var(--ds-accent-fill-border) !important;
-  text-shadow: var(--ds-on-accent-fill-outline) !important;
-}
-
-:root[data-theme] body > .global-nav .global-nav-lang-btn.active:hover {
-  background: var(--ds-accent-fill-hover) var(--ds-accent-fill-grad-hover) !important;
-}
+/* Sprachumschalter (.global-nav-lang-*): nur zentral im Home-Partial gestylt (Hellgold). */
 
 @media (max-width: 768px) {
   :root[data-theme] body > .global-nav .global-nav-links {
