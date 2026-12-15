@@ -82,7 +82,10 @@ describe('Texte: Du-Form, Klartext, Datenschutz, Tool-Hinweise', () => {
     }
   })
 
-  it('Startseite verweist auf Audio-Normalizer und Audio-Schneider (DE/EN)', () => {
+  it('Startseite verweist auf Audio-Normalizer, Audio-Schneider und 19-Band Equalizer (DE/EN)', () => {
+    expect(index).toContain(
+      '<a href="/equaliser19/" class="tool-link" data-i18n="tools.equalizer.title">',
+    )
     expect(index).toContain(
       '<a href="/audionormalisierer/" class="tool-link" data-i18n="tools.normalizer.title">',
     )
@@ -95,6 +98,8 @@ describe('Texte: Du-Form, Klartext, Datenschutz, Tool-Hinweise', () => {
       'tools.normalizer.description',
       'tools.cutter.title',
       'tools.cutter.description',
+      'tools.equalizer.title',
+      'tools.equalizer.description',
     ]) {
       // einmal im deutschen, einmal im englischen Wörterbuch
       expect(index.split(`'${key}': '`)).toHaveLength(3)
