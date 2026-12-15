@@ -6,7 +6,7 @@
     "input": "Eingang",
     "upload": "Dateien hochladen",
     "maxSize": "bis {size}",
-    "emptyPlaylist": "Noch keine Tracks. Ziehen Sie Audio-Dateien in das Feld oder wählen Sie Dateien aus."
+    "emptyPlaylist": "Noch keine Tracks. Zieh Audio-Dateien in das Feld oder wähle Dateien aus."
   },
   "nav": {
     "home": "Startseite",
@@ -157,7 +157,7 @@
   },
   "download": {
     "title": "Konvertierung abgeschlossen!",
-    "subtitle": "Ihre Playlist ist bereit zum Download",
+    "subtitle": "Deine Playlist ist bereit zum Download",
     "fileSize": "Dateigröße",
     "button": "„{name}“ herunterladen",
     "newConversion": "Neue Konvertierung starten",
@@ -178,7 +178,7 @@
   },
   "image": {
     "title": "Playlist als Bild speichern",
-    "description": "Ein Bild der Titelliste zum Teilen, z. B. für Instagram. Wird nur in Ihrem Browser erzeugt.",
+    "description": "Ein Bild der Titelliste zum Teilen, z. B. für Instagram. Wird nur in deinem Browser erzeugt.",
     "format": "Format",
     "formatSquare": "1:1",
     "formatPortrait": "2:3",
@@ -218,7 +218,7 @@
     "reset": "Zurücksetzen",
     "playlistTooLarge": "Der Server hat den Upload abgelehnt: Die Playlist ist größer als {max}. Bitte Dateien entfernen.",
     "fileTooLarge": "Der Server hat den Upload abgelehnt: Eine Datei ist größer als {max}.",
-    "serverStorage": "Der Server hat gerade zu wenig freien Speicher. Bitte versuchen Sie es in ein paar Minuten erneut.",
+    "serverStorage": "Der Server hat gerade zu wenig freien Speicher. Bitte versuche es in ein paar Minuten erneut.",
     "rateLimited": "Zu viele Anfragen in kurzer Zeit. Bitte einen Moment warten und erneut versuchen.",
     "noFiles": "Keine Dateien ausgewählt.",
     "uploadFailed": "Der Upload ist fehlgeschlagen. Bitte erneut versuchen.",
@@ -230,32 +230,32 @@
     "alreadyConverting": "Diese Playlist wird bereits konvertiert.",
     "internal": "Interner Serverfehler. Bitte später erneut versuchen.",
     "invalidCover": "Das Cover muss ein JPEG- oder PNG-Bild bis 5 MB sein.",
-    "uploadInterrupted": "Der Upload wurde unterbrochen. Bereits übertragene Dateien bleiben eine Stunde auf dem Server, Sie können den Upload fortsetzen.",
+    "uploadInterrupted": "Der Upload wurde unterbrochen. Bereits übertragene Dateien bleiben eine Stunde auf dem Server, du kannst den Upload fortsetzen.",
     "resume": "Upload fortsetzen",
     "resumeExpired": "Der unterbrochene Upload ist auf dem Server nicht mehr vorhanden. Bitte die Konvertierung neu starten."
   },
   "sizeWarning": {
     "title": "Playlist zu groß!",
-    "message": "Die Gesamtgröße Ihrer Playlist überschreitet das Maximum von {maxSize}. Bitte entfernen Sie einige Dateien, um fortzufahren.",
+    "message": "Die Gesamtgröße deiner Playlist überschreitet das Maximum von {maxSize}. Bitte entferne einige Dateien, um fortzufahren.",
     "currentSize": "Aktuelle Größe",
     "maxSize": "Maximale Größe",
     "overBy": "Überschreitung um"
   },
   "fileTooLarge": {
     "title": "Datei zu groß",
-    "message": "Dateien über 500 MB: {n}. Der Server nimmt pro Datei höchstens 500 MB an. Bitte entfernen Sie die markierten Dateien, um fortzufahren."
+    "message": "Dateien über 500 MB: {n}. Der Server nimmt pro Datei höchstens 500 MB an. Bitte entferne die markierten Dateien, um fortzufahren."
   },
   "sizeOk": {
     "title": "Playlist bereit!",
-    "message": "Die Größe Ihrer Playlist liegt innerhalb des zulässigen Limits. Sie können mit der Konvertierung fortfahren."
+    "message": "Die Größe deiner Playlist liegt innerhalb des zulässigen Limits. Du kannst mit der Konvertierung fortfahren."
   },
   "sizeYellowWarning": {
     "title": "Größere Playlist",
-    "message": "Ihre Playlist ist relativ groß. Upload und Konvertierung dauern entsprechend länger."
+    "message": "Deine Playlist ist relativ groß. Upload und Konvertierung dauern entsprechend länger."
   },
   "sizeOrangeWarning": {
     "title": "Sehr große Playlist",
-    "message": "Ihre Playlist ist sehr groß. Upload und Konvertierung können eine Weile dauern. Bitte haben Sie Geduld."
+    "message": "Deine Playlist ist sehr groß. Upload und Konvertierung können eine Weile dauern. Bitte hab Geduld."
   },
   "sharedFiles": {
     "loading": "{n} geteilte Datei wird geladen … | {n} geteilte Dateien werden geladen …",

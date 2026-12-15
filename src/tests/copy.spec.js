@@ -36,7 +36,68 @@ describe('Texte zu Limits', () => {
 
   it('Landing-Seite nennt das Gesamtlimit (DE/EN)', () => {
     const html = read('index.html')
-    expect(html).toContain(`OGG, OPUS) bis ${gb} GB`)
+    expect(html).toContain(`OGG, OPUS) bis insgesamt ${gb} GB`)
     expect(html).toContain(`OGG, OPUS) up to ${gb} GB`)
+  })
+})
+
+describe('Texte: Du-Form, Klartext, Datenschutz, Tool-Hinweise', () => {
+  const index = read('index.html')
+  const faq = read('faq.html')
+
+  it.each(['index.html', 'faq.html', 'funktion.html', 'src/i18n/locales/de.json'])(
+    '%s spricht durchgängig per Du an',
+    (file) => {
+      // Großgeschriebene Höflichkeitsform; kleingeschriebenes „sie“ (Dateien, Tracks) bleibt
+      const formal = read(file).match(/(?<![\wäöüÄÖÜß])(?:Sie|Ihre?[mnrs]?|Ihnen)(?![\wäöüÄÖÜß])/g)
+      expect(formal).toBeNull()
+    },
+  )
+
+  it('Startseite kommt ohne Emojis aus', () => {
+    expect(index).not.toMatch(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u)
+    expect(index).not.toContain('feature-icon')
+  })
+
+  it('Einstieg sagt klar: eine durchgehende Audiodatei, keine Playlist-Datei', () => {
+    expect(index).toContain('zu einer einzigen durchgehenden Audiodatei zusammen')
+    expect(index).toContain('into one continuous audio file')
+    expect(index).not.toContain('zu einer einzigen Playlist zusammen')
+  })
+
+  it('Datenschutz nennt den Serverstandort Deutschland (Startseite und FAQ, DE/EN)', () => {
+    // Startseite: Funktionskarte und FAQ, je im Markup und im Wörterbuch
+    expect(index.match(/Server in Deutschland \(DSGVO-konform\)/g)).toHaveLength(4)
+    expect(index.match(/server in Germany \(GDPR-compliant\)/g)).toHaveLength(2)
+    expect(faq).toContain('Server in Deutschland (DSGVO-konform)')
+    expect(faq).toContain('server in Germany (GDPR-compliant)')
+  })
+
+  it('FAQ nennt je Ausgabeformat den Zweck', () => {
+    for (const html of [index, faq]) {
+      expect(html).toContain('Autoradio, Smartphone oder älteren MP3-Player')
+      expect(html).toContain('Web-Projekte oder moderne Browser')
+      expect(html).toContain('Open-Source-Umgebungen, Spiele-Engines oder Linux-Systeme')
+      expect(html).not.toContain('Jedes Format hat seine Vorteile')
+    }
+  })
+
+  it('Startseite verweist auf Audio-Normalizer und Audio-Schneider (DE/EN)', () => {
+    expect(index).toContain(
+      '<a href="/audionormalisierer/" class="tool-link" data-i18n="tools.normalizer.title">',
+    )
+    expect(index).toContain(
+      '<a href="/audio-cutter/" class="tool-link" data-i18n="tools.cutter.title">',
+    )
+    for (const key of [
+      'tools.title',
+      'tools.normalizer.title',
+      'tools.normalizer.description',
+      'tools.cutter.title',
+      'tools.cutter.description',
+    ]) {
+      // einmal im deutschen, einmal im englischen Wörterbuch
+      expect(index.split(`'${key}': '`)).toHaveLength(3)
+    }
   })
 })

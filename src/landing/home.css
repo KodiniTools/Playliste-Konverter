@@ -553,16 +553,10 @@ input[type='file'] {
   border-color: var(--ds-border-strong);
 }
 
-.feature-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-control-lg);
-  height: var(--ds-control-lg);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-2);
-  font-size: var(--ds-text-xl);
-  margin-bottom: var(--ds-space-3);
+/* Verweise auf passende KodiniTools: als Link erkennbar, nicht nur über Farbe */
+.tool-link {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .feature-card h3,
