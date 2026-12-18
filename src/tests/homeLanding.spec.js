@@ -127,14 +127,37 @@ describe('Startseite: Werte des Audio Normalizers', () => {
 })
 
 describe('Startseite: Aufbau', () => {
-  it('Bildrahmen mit 1120 × 630 und gebündeltem Bild', () => {
-    const image = html.match(/<img[^>]*class="hero-image"[^>]*>/)?.[0] ?? ''
-    expect(image).toContain('src="/src/assets/landing-hero.webp"')
-    expect(image).toContain('width="1120"')
-    expect(image).toContain('height="630"')
-    expect(image).toMatch(/alt="[^"]+"/)
-    expect(html).toMatch(/<figure class="hero-media">\s*<img/)
-    expect(existsSync(resolveFrom(import.meta.url, '../assets/landing-hero.webp'))).toBe(true)
+  it('Hero zeigt das Video mit Standbild statt des alten Bildes', () => {
+    const video = html.match(/<video[^>]*class="hero-image"[^>]*>/)?.[0] ?? ''
+    expect(video).toContain('src="/src/assets/playlist-konverter-landingpage.mp4"')
+    expect(video).toContain('poster="/src/assets/landing-hero-poster.webp"')
+    expect(video).toContain('width="1920"')
+    expect(video).toContain('height="1080"')
+    // Stumm und inline, sonst startet es auf dem Handy nicht; kein Ton, keine Schleife
+    expect(video).toMatch(/\smuted\s/)
+    expect(video).toMatch(/\splaysinline\s/)
+    expect(video).not.toMatch(/\s(?:autoplay|loop|controls)[\s>=]/)
+    expect(html).toMatch(/<figure class="hero-media">\s*(?:<!--[\s\S]*?-->\s*)?<video/)
+    expect(html).not.toContain('landing-hero.webp')
+    expect(html).not.toMatch(/<img[^>]*class="hero-image"/)
+    for (const asset of ['playlist-konverter-landingpage.mp4', 'landing-hero-poster.webp']) {
+      expect(existsSync(resolveFrom(import.meta.url, `../assets/${asset}`))).toBe(true)
+    }
+    expect(existsSync(resolveFrom(import.meta.url, '../assets/landing-hero.webp'))).toBe(false)
+    expect(css).toMatch(/\.hero-image \{[^}]*aspect-ratio: 16 \/ 9;/)
+  })
+
+  it('Hero-Video: Beschreibung in DE/EN, Start nur ohne reduzierte Bewegung', () => {
+    expect(html).toContain('data-i18n-aria-label="hero.videoLabel"')
+    expect(html.split("'hero.videoLabel': '")).toHaveLength(3)
+    expect(html).toMatch(/aria-label="Animation: [^"]+"/)
+    expect(html).toContain("querySelectorAll('[data-i18n-aria-label]')")
+    expect(html).toMatch(
+      /!window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) \{\s*heroVideo\.muted = true;\s*const started = heroVideo\.play\(\);/,
+    )
+    expect(html).toContain(
+      '<link rel="preload" href="/src/assets/landing-hero-poster.webp" as="image" type="image/webp" fetchpriority="high" />',
+    )
   })
 
   it('Navigation: Name, Links zu Konverter, Anleitung und FAQ, genau eine aktive Seite', () => {

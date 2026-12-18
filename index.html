@@ -35,6 +35,8 @@
   </script>
   <!-- Startseite nach dem Muster des Audio Normalizers: Basistokens v2, nur Supreme Regular -->
   <link rel="preload" href="/src/assets/fonts/Supreme-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Standbild des Hero-Videos (letztes Bild) ist das größte Element beim ersten Paint -->
+  <link rel="preload" href="/src/assets/landing-hero-poster.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/src/landing/home.css" />
   <!-- Vorschaubild beim Teilen (1200×630) -->
   <meta property="og:image" content="https://kodinitools.com/image/kodinitools-og-image.jpg" />
@@ -81,17 +83,21 @@
             <a href="./app.html" class="btn-hero"><span data-i18n="hero.cta">Jetzt starten</span>&nbsp;→</a>
           </div>
           <figure class="hero-media">
-            <img
-              src="/src/assets/landing-hero.webp"
-              alt="Drei Wellenformen in MP3, WAV und FLAC werden zu einer durchgehenden Wellenform zusammengeführt"
-              data-i18n-alt="hero.imageAlt"
-              width="1120"
-              height="630"
+            <!-- Stummes Video, läuft einmal und bleibt auf dem letzten Bild stehen. Ohne
+                 autoplay-Attribut: das Seitenskript startet es nur, wenn der Nutzer keine
+                 reduzierte Bewegung wünscht; sonst bleibt das Standbild (Poster). -->
+            <video
+              src="/src/assets/playlist-konverter-landingpage.mp4"
+              poster="/src/assets/landing-hero-poster.webp"
+              aria-label="Animation: Kacheln für MP3, WAV, FLAC und OGG fliegen in eine goldene Playlist und ordnen sich dort untereinander ein"
+              data-i18n-aria-label="hero.videoLabel"
+              width="1920"
+              height="1080"
               class="hero-image"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
           </figure>
         </div>
       </section>
@@ -319,7 +325,7 @@
         'tools.cutter.description': 'Kürze Anfang oder Ende der fertigen Gesamtdatei auf die Sekunde genau.',
         'tools.equalizer.title': '19-Band Equalizer',
         'tools.equalizer.description': 'Passe den Klang deiner Audiodatei in 19 Frequenzbändern an, zum Beispiel für mehr Bass oder klarere Stimmen.',
-        'hero.imageAlt': 'Drei Wellenformen in MP3, WAV und FLAC werden zu einer durchgehenden Wellenform zusammengeführt'
+        'hero.videoLabel': 'Animation: Kacheln für MP3, WAV, FLAC und OGG fliegen in eine goldene Playlist und ordnen sich dort untereinander ein'
       },
       en: {
         'nav.logo': 'Playlist Converter',
@@ -377,7 +383,7 @@
         'tools.cutter.description': 'Trim the start or end of the finished file to the second.',
         'tools.equalizer.title': '19-Band Equalizer',
         'tools.equalizer.description': 'Shape the sound of your audio file across 19 frequency bands, for example for more bass or clearer voices.',
-        'hero.imageAlt': 'Three waveforms in MP3, WAV and FLAC are merged into one continuous waveform'
+        'hero.videoLabel': 'Animation: tiles for MP3, WAV, FLAC and OGG fly into a golden playlist and line up there one below the other'
       }
     };
 
@@ -406,10 +412,10 @@
           el.textContent = translations[lang][key];
         }
       });
-      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
-        const key = el.getAttribute('data-i18n-alt');
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria-label');
         if (translations[lang] && translations[lang][key]) {
-          el.setAttribute('alt', translations[lang][key]);
+          el.setAttribute('aria-label', translations[lang][key]);
         }
       });
       // SSI-Partials aktualisieren: Footer/Cookie-Banner (data-lang-*)
@@ -452,6 +458,15 @@
     // Initialize
     syncDarkClass();
     updateLanguage(currentLang);
+
+    // Hero-Video: einmal abspielen, außer der Nutzer wünscht reduzierte Bewegung.
+    // Verweigert der Browser den Start (z. B. Energiesparmodus), bleibt das Poster.
+    const heroVideo = document.querySelector('video.hero-image');
+    if (heroVideo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroVideo.muted = true;
+      const started = heroVideo.play();
+      if (started && typeof started.catch === 'function') started.catch(() => {});
+    }
 
     // Scroll-Spy der lokalen Navigation (wie HeroNav.vue im Audio Normalizer): aktiv ist
     // „Funktionen“, sobald der Abschnitt die Linie unter beiden Sticky-Leisten passiert hat.
