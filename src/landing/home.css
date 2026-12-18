@@ -477,8 +477,9 @@ input[type='file'] {
   box-shadow: var(--ds-focus-ring);
 }
 
-/* Hero-Bild: nie größer als intrinsisch (800 px), skaliert mobil auf Containerbreite.
-   width/height-Attribute + aspect-ratio reservieren den Platz (kein Layout-Shift). */
+/* Hero-Video (16:9) mit Standbild: höchstens 800 px breit, skaliert mobil auf
+   Containerbreite. width/height-Attribute + aspect-ratio reservieren den Platz
+   (kein Layout-Shift). */
 .hero-media {
   max-width: 800px;
   margin: var(--ds-space-10) auto 0;
@@ -492,7 +493,8 @@ input[type='file'] {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1120 / 630;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 /* Sections alternate between page and panel surface. */
