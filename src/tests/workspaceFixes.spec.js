@@ -178,3 +178,45 @@ describe('B8: Einfüge-Taste', () => {
     expect(mac.get('[data-testid="paste-modifier"]').text()).toBe('⌘')
   })
 })
+
+describe('Fehlerzustand', () => {
+  const show = async (status, errorMessage = null) => {
+    const wrapper = mountWith(App, { stubs: { StickyPlayer: true } })
+    const store = useConverterStore()
+    store.files = [{ id: 1, name: 'a.mp3', size: 1 }]
+    store.status = status
+    store.errorMessage = errorMessage
+    await wrapper.vm.$nextTick()
+    return { wrapper, store }
+  }
+
+  it('zeigt nach einem Fehler nur die Meldung, keinen Fortschritt und kein Ergebnis', async () => {
+    const { wrapper, store } = await show('error', 'Kaputt')
+    expect(wrapper.find('.converter-progress').exists()).toBe(false)
+    expect(wrapper.find('.converter-result').exists()).toBe(false)
+    expect(wrapper.get('[role="alert"]').text()).toContain('Kaputt')
+
+    // „Zurücksetzen“ führt zurück zur unveränderten Playlist
+    const reset = wrapper.findAll('[role="alert"] button').at(-1)
+    await reset.trigger('click')
+    expect(store.status).toBe('idle')
+    expect(store.files).toHaveLength(1)
+    expect(wrapper.find('.converter-track-list').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it.each(['uploading', 'converting'])('zeigt den Fortschritt bei %s', async (status) => {
+    const { wrapper } = await show(status)
+    expect(wrapper.find('.converter-progress').exists()).toBe(true)
+    wrapper.unmount()
+  })
+})
+
+describe('Dateiname in der Playlist', () => {
+  it('steht vollständig im Tooltip, falls er gekürzt wird', () => {
+    const name = 'Ein sehr langer Dateiname mit vielen Wörtern – Kapitel 12.mp3'
+    useConverterStore().files = [{ id: 1, name, size: 1 }]
+    const wrapper = mountWith(FileList)
+    expect(wrapper.get('[data-testid="track-name"]').attributes('title')).toBe(name)
+  })
+})
