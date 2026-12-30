@@ -90,6 +90,42 @@
     </div>
   </section>
 
+  <!-- Video-Anleitung: liegt zentral unter /videos/ auf dem Server (nicht im Repo, 72 MB).
+       preload="none": geladen wird erst beim Abspielen, bis dahin zeigt das Standbild.
+       Ton ist Deutsch; die englischen Untertitel schaltet das Seitenskript bei EN ein. -->
+  <section class="guide-video">
+    <div class="container container--narrow">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="video.tag">Video</span>
+        <h2 class="section-title" data-i18n="video.title">Die Anleitung als Video</h2>
+      </div>
+      <figure class="guide-video-frame">
+        <video
+          id="guideVideo"
+          class="guide-video-player"
+          controls
+          playsinline
+          preload="none"
+          poster="/src/assets/anleitung-video-poster.webp"
+          width="1920"
+          height="1080"
+          aria-label="Video-Anleitung zum Wiedergabelisten-Konverter"
+          data-i18n-aria-label="video.label"
+        >
+          <source src="https://kodinitools.com/videos/playlistkonverter.mp4" type="video/mp4" />
+          <track
+            id="guideVideoSubtitles"
+            kind="subtitles"
+            srclang="en"
+            label="English"
+            src="https://kodinitools.com/videos/playlistkonverter.en.vtt"
+          />
+        </video>
+        <figcaption class="guide-video-caption" data-i18n="video.caption">Rund 10 Minuten, alle Schritte von den Dateien bis zum Download.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- Guide Content Section -->
   <section class="guide-content">
     <div class="container container--narrow" id="guideContent">
@@ -134,6 +170,10 @@
         'guide.description': 'Eine ausführliche Anleitung für Erstbenutzer – vom Hinzufügen der Dateien bis zum Download.',
         'quickstart.tag': 'Schnellstart',
         'quickstart.title': 'In 5 Schritten zum Ziel',
+        'video.tag': 'Video',
+        'video.title': 'Die Anleitung als Video',
+        'video.label': 'Video-Anleitung zum Wiedergabelisten-Konverter',
+        'video.caption': 'Rund 10 Minuten, alle Schritte von den Dateien bis zum Download.',
         'cta.title': 'Bereit zum Starten?',
         'cta.description': 'Füge jetzt deine Audiodateien zusammen – kostenlos und ohne Registrierung.',
         'cta.button': 'Zur Anwendung'
@@ -148,6 +188,10 @@
         'guide.description': 'A detailed guide for first-time users – from adding files to the download.',
         'quickstart.tag': 'Quickstart',
         'quickstart.title': 'Get it done in 5 steps',
+        'video.tag': 'Video',
+        'video.title': 'The guide as a video',
+        'video.label': 'Video guide to the Playlist Converter',
+        'video.caption': 'About 10 minutes, every step from adding files to the download. Spoken in German, with English subtitles.',
         'cta.title': 'Ready to Start?',
         'cta.description': 'Convert your audio files now - free and without registration.',
         'cta.button': 'Go to App'
@@ -687,6 +731,20 @@
           el.textContent = translations[lang][key];
         }
       });
+
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria-label');
+        if (translations[lang] && translations[lang][key]) {
+          el.setAttribute('aria-label', translations[lang][key]);
+        }
+      });
+
+      // Video-Anleitung: Ton ist Deutsch, englische Untertitel nur bei EN einblenden.
+      // Im Menü des Players bleiben sie in beiden Sprachen wählbar.
+      var subtitles = document.getElementById('guideVideoSubtitles');
+      if (subtitles && subtitles.track) {
+        subtitles.track.mode = lang === 'en' ? 'showing' : 'disabled';
+      }
 
       // SSI-Partials aktualisieren: Footer/Cookie-Banner (data-lang-*)
       // Navigation übersetzt sich selbst via applyTranslations()

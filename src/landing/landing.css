@@ -270,6 +270,7 @@ html {
 .how-it-works,
 .formats,
 .quickstart,
+.guide-video,
 .faq-content,
 .guide-content,
 .cta {
@@ -496,6 +497,30 @@ html {
   color: var(--ds-text);
   font-size: var(--ds-text-md);
   font-weight: var(--ds-weight-medium);
+}
+
+/* === Anleitung: Video ===
+   16:9-Rahmen wie die Abschnittskarten; width/height + aspect-ratio reservieren
+   den Platz, bevor das Standbild geladen ist (kein Layout-Shift). */
+.guide-video-frame {
+  margin: 0;
+}
+
+.guide-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ds-surface-2);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.guide-video-caption {
+  margin-top: var(--ds-space-3);
+  color: var(--ds-text-2);
+  font-size: var(--ds-text-sm);
+  text-align: center;
 }
 
 /* === Anleitung: Abschnitte === */
@@ -827,6 +852,7 @@ html {
   .how-it-works,
   .formats,
   .quickstart,
+  .guide-video,
   .faq-content,
   .guide-content,
   .cta {
