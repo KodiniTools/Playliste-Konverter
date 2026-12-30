@@ -231,7 +231,11 @@
 
           <!-- Track Info -->
           <div class="min-w-0 flex-1">
-            <p class="truncate text-md font-medium text-ink">
+            <p
+              class="truncate text-md font-medium text-ink"
+              :title="item.name"
+              data-testid="track-name"
+            >
               {{ item.name }}
             </p>
             <p class="text-xs tabular-nums text-ink-2">

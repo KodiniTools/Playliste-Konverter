@@ -245,9 +245,12 @@
         </aside>
       </div>
 
-      <ConversionProgress v-else-if="store.status !== 'done'" />
+      <!-- Bei einem Fehler läuft nichts mehr: dann steht nur die Fehlermeldung unten -->
+      <ConversionProgress
+        v-else-if="store.status === 'uploading' || store.status === 'converting'"
+      />
 
-      <div v-else class="space-y-6">
+      <div v-else-if="store.status === 'done'" class="space-y-6">
         <DownloadButton />
         <PlaylistImage />
       </div>
